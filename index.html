@@ -644,6 +644,17 @@ function el(h) { var d = document.createElement('div'); d.innerHTML = h.trim(); 
 function shuffle(a) { return a.map(function (v) { return [Math.random(), v]; })
   .sort(function (x, y) { return x[0] - y[0]; }).map(function (v) { return v[1]; }); }
 function ri(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+
+/* 보기 순서를 섞고 정답 번호를 다시 매긴다.
+   손으로 적어 둔 정답이 2번에 쏠려 있어(50문항 중 25개) 2번만 찍어도 절반을 맞혔다.
+   해설에는 보기 번호를 적지 않았으므로 번호를 다시 매겨도 어긋나지 않는다.
+   수업용 「모두 같은 문제」 링크에서는 fixorder.js 가 Math.random 을 고정하므로
+   반 전체가 같은 순서를 본다. */
+function shuffleChoices(q) {
+  var idx = shuffle(q.ch.map(function (_, i) { return i; }));
+  return { u: q.u, q: q.q, ch: idx.map(function (i) { return q.ch[i]; }),
+           a: idx.indexOf(q.a), ex: q.ex };
+}
 function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
 
 var ST = load();
@@ -922,7 +933,7 @@ function matchGame(v) {
 
 /* ── 게임 3) 규격 읽기 ── */
 function specGame(v) {
-  var list = shuffle(SPEC_Q.slice());
+  var list = shuffle(SPEC_Q.slice()).map(shuffleChoices);
   var G = { i: 0, correct: 0, wrong: [], t0: Date.now(), n: list.length };
   draw();
 
@@ -1002,7 +1013,7 @@ function gameFinish(v, part, correct, total, wrong, t0, showTotal) {
 function startQuiz(v, mode) {
   var n = mode === 'exam' ? CFG.examN : CFG.practiceN;
   quiz = { mode: mode, i: 0, correct: 0, picks: [],
-           list: shuffle(QUESTIONS.slice()).slice(0, Math.min(n, QUESTIONS.length)),
+           list: shuffle(QUESTIONS.slice()).slice(0, Math.min(n, QUESTIONS.length)).map(shuffleChoices),
            startTime: Date.now() };
   if (!quiz.list.length) { v.appendChild(el('<div class="empty">문항이 아직 없습니다.</div>')); return; }
   drawQ(v);
@@ -1015,9 +1026,11 @@ function drawQ(v) {
   v.appendChild(el('<div class="progress"><i style="width:' + (quiz.i / quiz.list.length * 100) + '%"></i></div>'));
   var card = el('<div class="card">' +
     '<div class="qnum">' + (quiz.i + 1) + ' / ' + quiz.list.length +
+    /* 단원 이름은 문제 화면에 띄우지 않는다 — '8. 스프링·브레이크' 처럼
+       단원 이름만으로 보기가 둘로 좁혀지는 문항이 있었다(정답 유출 3원칙).
+       단원은 오답노트와 '틀린 문제'에서만 보여 준다. 거기는 이미 정답이 나온 뒤다. */
     (isExam ? ' <span class="pill" style="margin-left:6px">채점은 마지막에</span>'
-            : ' <span class="pill" style="margin-left:6px">' + quiz.correct + '개 맞힘</span>' +
-              ' <span class="pill" style="margin-left:4px">' + UNITS[q.u - 1] + '</span>') +
+            : ' <span class="pill" style="margin-left:6px">' + quiz.correct + '개 맞힘</span>') +
     '</div><div class="qtext">' + q.q + '</div><div id="chs"></div><div id="exp"></div></div>');
   v.appendChild(card);
   var chs = card.querySelector('#chs');
