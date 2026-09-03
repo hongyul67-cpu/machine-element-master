@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>기계요소설계</title>
+<title>기계요소설계 마스터</title>
 <!-- 수업용 「모두 같은 문제」 — 다른 공용 스크립트보다 먼저 -->
 <script src="https://hongyul67-cpu.github.io/links/fixorder.js"></script>
 <style>
@@ -14,35 +14,52 @@
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--tx);
        font:15px/1.65 "Pretendard","맑은 고딕",system-ui,sans-serif}
-  .wrap{max-width:860px;margin:0 auto;padding:16px 14px 90px}
+  .wrap{max-width:880px;margin:0 auto;padding:16px 14px 96px}
 
-  header{display:flex;align-items:center;gap:10px;margin:6px 0 14px}
+  header{display:flex;align-items:baseline;gap:10px;margin:6px 0 14px;flex-wrap:wrap}
   header h1{font-size:20px;margin:0;font-weight:800}
   header .sub{color:var(--dim);font-size:13px}
 
-  /* 탭 — class-mode.js 가 .tab 을 인식합니다 */
   .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
-  .tab{padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);
+  .tab{padding:9px 13px;border:1px solid var(--line);border-radius:999px;background:var(--card);
        cursor:pointer;font-weight:700;font-size:14px;color:var(--dim)}
   .tab.on{background:var(--pri);border-color:var(--pri);color:#fff}
 
   .card{background:var(--card);border:1px solid var(--line);border-radius:14px;
         padding:16px 18px;margin-bottom:12px}
-  .card h3{margin:0 0 8px;font-size:16px}
-  .card .body{color:#333}
+  .card h3{margin:0 0 4px;font-size:17px}
+  .lead{color:var(--dim);font-size:13.5px;margin:0 0 10px}
+  .blk{margin:12px 0 0}
+  .blk h4{margin:0 0 5px;font-size:14.5px;color:#0f2c5c}
+  .blk p{margin:4px 0}
+  .blk ul{margin:5px 0 0;padding-left:19px}
+  .blk li{margin:3px 0}
+  .def{background:#f1f6ff;border-left:3px solid var(--pri);border-radius:0 8px 8px 0;padding:9px 13px;margin:5px 0}
+  .cau{background:#fff7e8;border-left:3px solid var(--warn);border-radius:0 8px 8px 0;padding:9px 13px;margin:9px 0 0}
+  .fml{background:#0f2c5c;color:#fff;border-radius:10px;padding:10px 14px;margin:8px 0;
+       font-weight:800;text-align:center;font-size:16px;letter-spacing:.2px}
+  .key{background:#eef4ff;color:#1d4ed8;border-radius:6px;padding:1px 6px;font-weight:700}
   .kw{background:#eef4ff;color:#1d4ed8;border-radius:6px;padding:1px 6px;font-weight:700}
+  .tbox{overflow-x:auto;margin:6px 0 0}
+  table{border-collapse:collapse;width:100%;min-width:340px;font-size:14px}
+  th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+  th{background:#f2f5f9;font-weight:700;white-space:nowrap}
 
   .btn{border:1px solid var(--line);background:var(--card);border-radius:10px;
-       padding:10px 16px;font-weight:700;cursor:pointer;font-size:14px}
+       padding:10px 16px;font-weight:700;cursor:pointer;font-size:14px;color:var(--tx)}
   .btn-primary{background:var(--pri);border-color:var(--pri);color:#fff}
   .btn:disabled{opacity:.5;cursor:default}
   .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 
-  /* 문제 — class-mode.js 가 .choice / .explain 을 인식합니다 */
+  .chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;-webkit-overflow-scrolling:touch}
+  .chip{flex:0 0 auto;padding:7px 12px;border:1px solid var(--line);border-radius:999px;
+        background:var(--card);cursor:pointer;font-size:13px;font-weight:700;color:var(--dim);white-space:nowrap}
+  .chip.on{background:#0f2c5c;border-color:#0f2c5c;color:#fff}
+
   .qnum{color:var(--dim);font-size:13px;font-weight:700}
   .qtext{font-size:17px;font-weight:700;margin:6px 0 12px;line-height:1.5}
   .choice{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);
-          border-radius:10px;padding:12px 14px;margin-bottom:8px;cursor:pointer;font-size:15px}
+          border-radius:10px;padding:12px 14px;margin-bottom:8px;cursor:pointer;font-size:15px;color:var(--tx)}
   .choice:hover{border-color:var(--pri)}
   .choice.correct{border-color:var(--ok);background:#eafaf1}
   .choice.wrong{border-color:var(--no);background:#fdeeee}
@@ -57,18 +74,48 @@
   .muted{color:var(--dim);font-size:13px}
   .pill{display:inline-block;background:#eef1f5;border-radius:99px;padding:2px 10px;
         font-size:12px;font-weight:700;color:var(--dim)}
+
+  /* 게임 */
+  .gmenu{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+  .gcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;
+         cursor:pointer;text-align:left}
+  .gcard:hover{border-color:var(--pri)}
+  .gcard b{display:block;font-size:16px;margin-bottom:4px}
+  .gcard span{color:var(--dim);font-size:13px}
+  .gnum{font-size:26px;font-weight:900;text-align:center;margin:6px 0 2px;letter-spacing:-.5px}
+  .ansrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
+  .ansrow input{flex:1 1 130px;min-width:120px;font-size:19px;font-weight:800;padding:11px 13px;
+        border:2px solid var(--line);border-radius:10px;text-align:right;font-family:inherit;color:var(--tx);background:#fff}
+  .ansrow input:focus{outline:none;border-color:var(--pri)}
+  .unit{font-weight:800;color:var(--dim);font-size:15px}
+
+  .mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin:10px 0 0}
+  .fig{border:2px solid var(--line);border-radius:12px;background:#fff;padding:6px 4px 3px;cursor:pointer;text-align:center}
+  .fig svg{display:block;margin:0 auto;width:82px;height:82px}
+  .fig.sel{border-color:var(--pri);background:#f1f6ff}
+  .fig.done{border-color:var(--ok);background:#eafaf1;cursor:default}
+  .fig .cap{font-size:12px;font-weight:700;color:var(--ok);min-height:16px;line-height:16px}
+  .names{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+  .nm{padding:9px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;
+      cursor:pointer;font-weight:700;font-size:14px;color:var(--tx)}
+  .nm:hover{border-color:var(--pri)}
+  .nm.done{opacity:.32;cursor:default;text-decoration:line-through}
+  .wfig svg{width:60px;height:60px;vertical-align:middle;margin-right:6px}
+  .hintbox{background:#f8fafc;border:1px dashed var(--line);border-radius:10px;padding:9px 13px;
+           margin-top:10px;font-size:13.5px;color:#445}
 </style>
 </head>
 <body>
 <div class="wrap">
 
   <header>
-    <h1>기계요소설계</h1>
+    <h1>⚙️ 기계요소설계 마스터</h1>
     <span class="sub" id="hdSub"></span>
   </header>
 
   <div class="tabs">
     <button class="tab on" data-view="learn">📖 배우기</button>
+    <button class="tab"    data-view="game">🎮 게임</button>
     <button class="tab"    data-view="practice">✏️ 연습 8문항</button>
     <button class="tab"    data-view="exam">🏁 종합시험 20문항</button>
     <button class="tab"    data-view="wrong">📕 오답노트</button>
@@ -79,257 +126,1029 @@
 
 <script>
 /* ══════════════════════════════════════════════════════════════
-   기계요소설계
+   기계요소설계 마스터
    규약: https://github.com/hongyul67-cpu/links/blob/master/CONVENTIONS.md
-   고칠 곳은 아래 LEARN / QUESTIONS 두 배열뿐입니다.
+
+   내용의 근거
+     · 기계요소의 분류·용어 — 3학년 스마트팩토리과 「기계요소설계」 핵심요약
+       (전동용·결합용·축용·제어용·관용) 의 표현을 그대로 씀
+     · 축이음·기어·벨트/체인/로프 — 전자 기계 이론 교과서 Ⅱ단원 표현
+     · 계산식(리드·모듈·회전수·스프링 상수)은 교과서 공식 그대로
+
+   문항은 모두 새로 썼다. 학교 시험 원안에는 저작권 표시가 있어 그대로 옮기지 않고,
+   그 원안이 다룬 '개념'만 따라 새 문항을 만들었다.
    ══════════════════════════════════════════════════════════════ */
 
-/* ── 1) 배우기 — 정답을 다 보여 주는 단계. 테스트보다 반드시 앞에 ── */
-const LEARN = [
-  { unit:'1단원', t:'첫 번째 개념', body:
-    '교과서 표현을 그대로 쓰고, 필요하면 짧은 보충만 덧붙입니다. ' +
-    '핵심어는 <span class="kw">이렇게</span> 강조합니다.' },
-  { unit:'1단원', t:'두 번째 개념', body:
-    '그림이 필요하면 <b>SVG 를 직접 그려</b> 넣습니다(외부 이미지 링크는 깨집니다).' },
+/* ── 단원 ── */
+var UNITS = [
+  '1. 기계요소의 종류', '2. 나사', '3. 키·핀·코터·리벳', '4. 축과 축이음',
+  '5. 베어링', '6. 기어', '7. 벨트·체인·로프', '8. 스프링·브레이크'
 ];
 
-/* ── 2) 문항 — a 는 정답 보기의 번호(0부터) ──
-      ⚠ 발문·보기·해설 어디에도 정답을 흘리지 말 것.
-        캡션("절단선을 보고 고르시오")이 답을 알려 주는 사고가 실제로 있었습니다. */
-const QUESTIONS = [
-  { unit:'1단원',
-    q:'여기에 발문을 씁니다. 한 값만 가리키도록 씁니다.',
-    ch:['보기 1','보기 2','보기 3','보기 4'],
-    a:1,
-    ex:'왜 그 답인지 — 학생이 혼자 읽고 이해할 만큼.' },
-  { unit:'1단원',
-    q:'두 번째 문항.',
-    ch:['보기 1','보기 2','보기 3','보기 4'],
-    a:0,
-    ex:'해설.' },
+/* ── 배우기 — 정답을 다 보여 주는 단계. 테스트보다 반드시 앞에 ── */
+var TOPICS = [
+
+{ u:1, t:'기계요소는 하는 일로 나눈다', lead:'다섯 갈래만 잡아 두면 나머지는 여기에 끼워 넣으면 됩니다.', body:[
+  {def:'<b>기계요소</b> — 기계를 이루는 가장 작은 단위의 부품. 어느 기계에나 공통으로 쓰이도록 <b>표준화</b>되어 있습니다.'},
+  {h:'다섯 갈래', table:{head:['갈래','하는 일','속하는 것'],rows:[
+    ['전동용 기계요소','동력이나 운동을 <b>전달</b>하기 위해서 사용','회전축, 마찰차, 기어, 벨트, 로프, 체인, 풀리, 스프로킷'],
+    ['결합용 기계요소','두 개 이상의 기계 부품을 <b>결합</b>하거나 <b>고정</b>','볼트, 너트, 나사, 키, 코터, 핀, 리벳'],
+    ['축용 기계요소','회전체의 중심을 고정하거나 축을 <b>연결·지지</b>','축, 베어링, 클러치'],
+    ['제어용 기계요소','기계의 <b>제동</b>, 진동의 <b>완충</b>','브레이크, 스프링'],
+    ['관용 기계요소','기체나 액체를 <b>수송</b>할 때 사용','파이프, 파이프 이음, 밸브']]}},
+  {cau:'헷갈리는 자리 — <b>클러치</b>는 축용, <b>브레이크</b>는 제어용입니다. 둘 다 마찰을 쓰지만 클러치는 <b>잇는</b> 것, 브레이크는 <b>멈추는</b> 것입니다.'},
+  {h:'결합이 임시냐 반영구냐', table:{head:['','풀 수 있나','예'],rows:[
+    ['임시적 체결','풀었다 다시 조일 수 있음','볼트와 너트, 나사, 키, 핀, 코터'],
+    ['반영구적 체결','풀려면 부수어야 함','리벳, 용접']]}}
+]},
+
+{ u:2, t:'나사 — 각부의 이름과 리드', lead:'피치와 리드를 구분하는 순간 나사 문제는 끝납니다.', body:[
+  {h:'각부의 명칭', table:{head:['이름','뜻'],rows:[
+    ['나사산','나사의 홈과 홈 사이의 <b>돌출된</b> 부분'],
+    ['나사골','나사에서 <b>오목하게</b> 들어간 홈의 밑부분'],
+    ['피치','서로 인접한 나사산과 나사산 사이의 <b>축 방향 거리</b>'],
+    ['리드','나사가 <b>1회전</b> 할 때 축 방향으로 움직인 직선거리'],
+    ['바깥지름','수나사 <b>산</b>의 지름. 나사의 <b>호칭 지름</b>이 됩니다'],
+    ['골지름','수나사 <b>골</b>의 지름 — 가장 가는 곳']]}},
+  {fml:'리드 L = 줄 수 n × 피치 p'},
+  {p:'한 줄 나사는 줄 수가 1이므로 <span class="key">리드 = 피치</span> 입니다. 두 줄 나사는 한 바퀴 돌리면 피치의 <b>2배</b>만큼 나아갑니다. 빨리 조이거나 빨리 움직여야 할 때 줄 수를 늘립니다.'},
+  {h:'쓰임으로 나눈 나사', table:{head:['구분','쓰임','종류'],rows:[
+    ['체결용 나사','기계 요소의 결합·조립·고정','삼각(미터) 나사, 유니파이 나사, 관용 나사'],
+    ['운동용 나사','회전 운동을 <b>직선</b> 운동으로 바꿔 동력 전달','사각 나사, 사다리꼴 나사, 톱니 나사, 둥근 나사, 볼 나사']]}},
+  {h:'호칭 읽기 — M10 × 1.5', table:{head:['자리','뜻'],rows:[
+    ['M','미터 나사 — 나사산의 각 60°'],
+    ['10','바깥지름 = <b>호칭 지름</b> 10 mm'],
+    ['1.5','피치 1.5 mm. 이 자리가 없으면 <b>보통 나사</b>, 적혀 있으면 <b>가는 나사</b>']]}},
+  {cau:'나사는 특별한 표시가 없으면 <b>오른나사</b>이고 <b>한 줄</b> 나사입니다. 왼나사는 호칭 앞에 <b>LH</b> 를 붙여 구분합니다.'},
+  {h:'풀림을 막는 방법', ul:[
+    '<b>와셔</b> — 스프링 와셔, 이붙이 와셔로 되돌아가려는 힘을 줌',
+    '<b>로크 너트</b> — 너트를 두 개 겹쳐 서로 밀어내게 함',
+    '<b>분할 핀</b> — 홈붙이 너트의 홈에 핀을 꽂아 아예 돌지 못하게 함',
+    '<b>멈춤 나사</b> 또는 접착제 사용']}
+]},
+
+{ u:3, t:'키·핀·코터·리벳 — 붙잡아 두는 것들', lead:'무엇을, 어느 방향의 힘으로 붙잡는지가 다릅니다.', body:[
+  {h:'키 (key)', def:'<b>축</b>과 <b>보스</b>(기어·풀리 등 회전체의 구멍 부분)를 고정하여 <span class="key">회전력</span>을 전달하는 결합용 기계요소.'},
+  {table:{head:['종류','생김새와 쓰임'],rows:[
+    ['묻힘 키(성크 키)','축과 보스 <b>양쪽</b>에 홈을 파고 묻는다. 가장 널리 쓰임'],
+    ['평행 키','윗면과 아랫면이 <b>평행</b>. 기울기가 없음'],
+    ['경사 키','윗면에 <b>1/100</b> 기울기를 주어 때려 박는다'],
+    ['반달 키(우드러프 키)','<b>반달</b> 모양. 축에 깊은 홈이 생겨 축이 약해지지만 <b>테이퍼 축</b>에 조립하기 쉬움'],
+    ['미끄럼 키(페더 키)','보스가 축 방향으로 <b>미끄러져</b> 움직일 수 있음'],
+    ['접선 키','축의 <b>접선</b> 방향으로 키를 넣어 큰 회전력을 전달'],
+    ['스플라인·세레이션','축 둘레에 여러 개의 <b>이</b>를 깎은 것. 키보다 훨씬 큰 힘을 전달'],
+    ['안장 키(새들 키)','<b>보스에만</b> 홈을 판다. 전달할 수 있는 힘이 가장 작음']]}},
+  {p:'키의 호칭은 <b>나비 × 높이 × 길이</b> 로 적습니다. 예) 평행 키 <b>10 × 8 × 50</b>'},
+  {h:'핀 (pin)', def:'작은 부품을 <b>고정</b>하거나 <b>위치를 정할</b> 때, 또는 <b>풀림을 막을</b> 때 쓰는 가는 막대 모양의 결합용 기계요소.'},
+  {table:{head:['종류','특징'],rows:[
+    ['평행 핀','지름이 일정. 부품의 <b>위치 결정</b>에 사용'],
+    ['테이퍼 핀','<b>1/50</b> 기울기. 박을수록 꽉 조이고 빼기도 쉽다'],
+    ['분할 핀','끝이 <b>두 갈래</b>. 벌려서 너트의 <b>풀림 방지</b>에 사용'],
+    ['스프링 핀','세로로 갈라진 관 모양. <b>탄성</b>으로 구멍을 밀며 고정']]}},
+  {h:'코터 (cotter)', def:'축 방향으로 <b>인장</b> 또는 <b>압축</b> 하중을 받는 두 로드를 <b>축 방향</b>으로 잇는 쐐기 모양의 결합용 기계요소.'},
+  {cau:'키와 코터는 자주 헷갈립니다. <b>키는 회전력(돌리는 힘)</b>, <b>코터는 축 방향의 힘(당기고 미는 힘)</b> 을 전달합니다.'},
+  {h:'리벳 (rivet)', def:'판재를 겹치거나 맞대고 구멍에 넣어 머리를 만들어 <span class="key">반영구적</span>으로 결합하는 기계요소. 한 번 박으면 부수지 않고는 풀 수 없습니다.',
+   ul:['이음 방식 — 겹치기 이음, 맞대기 이음','용도 — 보일러용(기밀), 구조용(강도), 저압 용기용']}
+]},
+
+{ u:4, t:'축과 축이음', lead:'축을 잇는 방법은 두 가지. 늘 붙어 있느냐, 필요할 때만 붙느냐.', body:[
+  {h:'축의 종류', table:{head:['종류','받는 힘 · 쓰임'],rows:[
+    ['차축','주로 <b>굽힘</b> 하중을 받는다. 자동차·철도 차량의 바퀴를 지지'],
+    ['전동축','<b>비틀림</b>과 굽힘을 함께 받으며 <b>동력</b>을 전달'],
+    ['스핀들','지름에 비해 짧고 <b>변형이 적다</b>. 공작기계의 주축'],
+    ['크랭크축','회전 운동을 <b>왕복</b> 운동으로, 또는 그 반대로 바꾼다']]}},
+  {h:'축이음 (연결 기구)', def:'축과 축을 서로 <b>연결</b>하여 원동축의 <b>동력</b>을 종동축으로 전달하는 기구.'},
+  {h:'커플링 — 늘 붙어 있는 연결', table:{head:['종류','두 축의 관계'],rows:[
+    ['고정 커플링','두 축의 중심이 <b>일직선</b>에 놓이도록 고정'],
+    ['플렉시블 커플링','중심을 정확히 맞추기 어렵거나 <b>진동·충격</b>을 완화할 때'],
+    ['올덤 커플링','두 축이 <b>평행</b>하면서 약간 떨어지거나 어긋난 경우'],
+    ['유니버설 커플링','두 축이 평행하지 않고 <b>한 점에서 교차</b>하는 경우']]}},
+  {cau:'올덤 커플링은 원심력에 의해 추가 <b>하중</b>이 가해져 <span class="key">고속 회전에는 적합하지 않습니다</span>.'},
+  {h:'클러치 — 필요할 때만 붙이는 연결', p:'동력을 전달할 때만 <b>단속적</b>으로 연결하는 축이음. 운전 중에 붙였다 뗄 수 있습니다.',
+   ul:['맞물림 클러치 · 마찰 클러치 · 유체 클러치 · 전자 클러치']},
+  {cau:'시험에서 갈리는 한 줄 — <b>커플링은 운전 중 떼어낼 수 없고, 클러치는 떼어낼 수 있습니다.</b>'}
+]},
+
+{ u:5, t:'베어링 — 축을 받쳐 주는 것', lead:'접촉하는 방식으로 한 번, 하중의 방향으로 또 한 번 나눕니다.', body:[
+  {def:'<b>베어링</b> — 회전하는 <b>축</b>을 일정한 위치에서 <b>지지</b>하여 마찰을 줄이고 축이 원활하게 돌게 하는 축용 기계요소. 베어링이 닿는 축 부분을 <b>저널</b>이라고 합니다.'},
+  {h:'① 접촉 방식으로', table:{head:['','어떻게 받치나','특징'],rows:[
+    ['미끄럼 베어링','축과 베어링 면이 <b>직접 미끄러지며</b> 접촉','충격에 강하고 <b>조용하다</b>. 큰 하중·고속에 견딤. 시동할 때 마찰이 큼'],
+    ['구름 베어링','사이에 <b>볼·롤러</b>를 넣어 굴린다','마찰이 작고 <b>규격품</b>이라 교환이 쉽다. 소음·진동이 있고 값이 비쌈']]}},
+  {h:'② 하중의 방향으로', table:{head:['','하중의 방향'],rows:[
+    ['레이디얼 베어링','축에 <b>직각</b> 방향(반지름 방향)의 하중을 받는다'],
+    ['스러스트 베어링','<b>축 방향</b>의 하중을 받는다']]}},
+  {h:'구름 베어링의 구성', ul:[
+    '<b>내륜</b> — 축에 끼워지는 안쪽 링',
+    '<b>외륜</b> — 하우징에 끼워지는 바깥 링',
+    '<b>전동체</b> — 사이에서 구르는 볼 또는 롤러',
+    '<b>리테이너(유지기)</b> — 전동체가 서로 닿지 않게 <b>간격</b>을 유지']},
+  {h:'호칭 번호 읽기 — 6204 ZZ', table:{head:['자리','뜻'],rows:[
+    ['6','형식 번호 — <b>단열 깊은 홈 볼 베어링</b>'],
+    ['2','치수(폭·지름) 계열 기호'],
+    ['04','<b>안지름 번호</b>'],
+    ['ZZ','실드 기호 — 양쪽 <b>실드</b>(먼지 막이). UU 는 양쪽 <b>실</b>']]}},
+  {fml:'안지름 번호가 04 이상이면 → 안지름 = 번호 × 5 (mm)'},
+  {table:{head:['안지름 번호','00','01','02','03','04','05','08','20'],
+          rows:[['안지름(mm)','10','12','15','17','<b>20</b>','25','40','100']]}},
+  {cau:'00~03 네 개는 규칙이 없어 <b>외웁니다</b>(10·12·15·17). 04 부터 ×5 입니다. 6204 의 안지름은 4 × 5 = <b>20 mm</b>.'}
+]},
+
+{ u:6, t:'기어 — 큰 쪽이 기어, 작은 쪽이 피니언', lead:'미끄러지지 않으므로 회전수가 정확히 계산됩니다.', body:[
+  {def:'<b>기어</b> — 원주상으로 돌기(이)를 형성한 <b>2개</b> 이상의 회전체가 맞물려서 <b>동력</b>을 전달하는 기계요소. 맞물린 두 기어 중 큰 쪽을 <span class="key">기어</span>, 작은 쪽을 <span class="key">피니언</span>이라고 합니다.'},
+  {h:'특징', ul:[
+    '비교적 <b>가까운 거리</b>의 동력을 전달',
+    '미끄럼이 없어 <b>정확한 속도비</b>로 전달',
+    '두 회전 축이 <b>평행하지 않아도</b> 동력을 전달할 수 있음',
+    '큰 동력을 전달할 수 있고 내구성이 좋음',
+    '소음·진동이 생기고 제작비가 비쌈']},
+  {h:'모듈 — 이의 크기', def:'<b>모듈 m</b> 은 이의 크기를 나타내는 값입니다. 모듈이 같은 기어끼리만 맞물립니다.'},
+  {fml:'피치원 지름 D = 모듈 m × 잇수 Z'},
+  {fml:'두 기어의 중심 거리 C = (D₁ + D₂) ÷ 2'},
+  {h:'회전수 — 잇수가 많은 쪽이 천천히 돈다', p:'맞물린 두 기어는 <b>같은 수의 이</b>가 지나갑니다. 그래서 잇수와 회전수를 곱한 값이 서로 같습니다.'},
+  {fml:'n₁ × Z₁ = n₂ × Z₂'},
+  {p:'예) 잇수 20인 기어가 <b>1200 rpm</b> 으로 돌며 잇수 60인 기어를 돌리면 → 1200 × 20 = n₂ × 60 → n₂ = <b>400 rpm</b>. 잇수가 3배이므로 회전수는 <b>1/3</b> 이 됩니다.'},
+  {h:'치형 두 가지', table:{head:['항목','인벌류트 치형','사이클로이드 치형'],rows:[
+    ['조립','<b>쉬움</b> — 중심거리 오차를 허용','어려움 — 중심거리가 정확해야 함'],
+    ['언더컷','발생함','<b>발생하지 않음</b>'],
+    ['가공성','가공이 쉬움','<b>가공이 어려움</b>'],
+    ['소음·진동','상대적으로 큼','작음'],
+    ['용도','일반 동력 전달(기계류)','<b>정밀 기계</b> — 시계, 계측기']]}},
+  {h:'축의 배치로 나눈 기어', table:{head:['두 축이','기어'],rows:[
+    ['평행','스퍼 기어 · 헬리컬 기어 · 더블 헬리컬(헤링본) 기어 · 내접 기어 · 랙과 피니언'],
+    ['교차','베벨 기어 · 스파이럴 베벨 기어 · 크라운 기어 · 마이터 기어'],
+    ['어긋남','웜 기어 · 하이포이드 기어 · 나사(스크루) 기어']]}},
+  {cau:'<b>랙과 피니언</b>은 회전 운동을 <b>직선</b> 운동으로 바꿉니다. <b>웜 기어</b>는 한 번에 큰 감속비를 얻을 수 있습니다.'}
+]},
+
+{ u:7, t:'벨트 · 체인 · 로프 — 감아서 거는 전동', lead:'두 축이 멀어질수록 벨트에서 체인, 체인에서 로프로 갑니다.', body:[
+  {h:'벨트 전동', def:'<b>풀리</b>(홈이 파인 원형의 바퀴)에 <b>벨트</b>를 감아 <span class="key">마찰력</span>으로 힘을 전달하는 장치.'},
+  {fml:'n₁ × D₁ = n₂ × D₂   (D 는 풀리의 지름)'},
+  {cau:'고속 회전하면 <b>진동</b>이 생기기 쉽고, 축 간 거리가 멀면 벨트가 펄럭이는 <b>플래핑</b> 현상이 생깁니다. 벨트는 미끄러질 수 있어 기어만큼 정확하지는 않습니다.'},
+  {h:'평벨트 — 바로걸기와 엇걸기', table:{head:['항목','바로걸기','엇걸기'],rows:[
+    ['두 축의 회전 방향','같음','<b>반대</b>'],
+    ['동력 전달','작음','큼 — 접촉각이 커서'],
+    ['마모','적음','많음 — 벨트가 꼬여 스침'],
+    ['속도','고속에 적합','저속에 적합']]}},
+  {h:'V 벨트', p:'벨트가 풀리에서 <b>이탈</b>하는 것을 막으려고 풀리에 <b>홈</b>을 파고 벨트 단면을 <b>V자(사다리꼴)</b>로 만든 것.',
+   ul:['접촉 면적이 넓어 큰 회전력을 전달','평벨트보다 <b>미끄럼</b>이 적고 벗겨지지 않음','이음매가 없어 조용하고 <b>충격</b>을 완화','지름이 <b>작은</b> 풀리에도 사용 가능','단면 크기는 <b>M · A · B · C · D · E</b> 순으로 커진다']},
+  {h:'타이밍 벨트', p:'벨트 안쪽과 풀리에 각각 <b>이(치형)</b>를 만들어 기어처럼 맞물리게 한 벨트. 정확한 <b>속도비</b>로, <span class="key">미끄럼 없이</span> 동력을 전달합니다.'},
+  {h:'체인 전동', def:'<b>스프로킷</b>(체인 기어) 즉 이가 형성된 바퀴에 체인을 감아 힘을 전달. 두 축 사이 거리가 <b>멀어</b> 기어 전동이 어려운 경우에 씁니다. 미끄럼이 없어 <b>속도비가 일정</b>합니다.',
+   table:{head:['종류','특징'],rows:[
+    ['롤러 체인','일반적으로 사용. <b>저속</b>부터 <b>고속</b>까지 광범위'],
+    ['사일런트 체인','링크가 스프로킷에 미끄러져 들어가 맞물려 <b>소음</b>이 적고 조용. 주로 고속용이지만 <b>비싸고 무겁다</b>']]}},
+  {h:'로프 전동', def:'로프를 홈이 파인 풀리에 걸어 동력을 전달. V벨트와 비슷하지만 <span class="key">10 m 이상</span>의 먼 거리까지 전달할 수 있습니다.',
+   table:{head:['장점','단점'],rows:[
+    ['벨트보다 큰 동력을 전달','구성이 복잡하고, 운전 중 감아 걸거나 벗길 수 없음'],
+    ['미끄럼이 적음','조정이 어렵고 절단되면 수리가 곤란'],
+    ['상당히 먼 거리까지 전달','전동이 불확실'],
+    ['전동 경로가 직선이 아니어도 사용 가능','–']]}}
+]},
+
+{ u:8, t:'스프링과 브레이크 — 제어용 기계요소', lead:'하나는 힘을 모아 두고, 하나는 힘을 열로 버립니다.', body:[
+  {h:'스프링', def:'재료의 <b>탄성</b>을 이용하여 <b>진동·충격</b>을 흡수하고, 힘을 <b>축적</b>했다가 되돌려 주는 기계요소.'},
+  {h:'무엇에 쓰나', ul:[
+    '충격·진동의 <b>완화</b> — 자동차 현가장치',
+    '에너지의 <b>축적</b>과 이용 — 시계 태엽',
+    '<b>복원</b> — 외부 힘이 없어지면 원래 위치로 되돌림 (푸시버튼 스위치)',
+    '힘의 <b>측정</b> — 스프링 저울']},
+  {table:{head:['구분','종류'],rows:[
+    ['코일 스프링','압축 코일, 인장 코일, 비틀림 코일'],
+    ['판 스프링','겹판 스프링 — 자동차 뒤 차축'],
+    ['그 밖','벌류트 스프링, 태엽 스프링, 접시 스프링, 토션 바, 공기 스프링']]}},
+  {fml:'스프링 상수 k = 하중 W ÷ 처짐 δ'},
+  {p:'예) 200 N 을 걸었더니 10 mm 늘어났다면 k = 200 ÷ 10 = <b>20 N/mm</b>. k 가 클수록 <b>단단한</b> 스프링입니다.'},
+  {h:'브레이크', def:'운동하는 부분의 <b>운동 에너지</b>를 <b>마찰</b>에 의한 <b>열에너지</b>로 바꾸어 속도를 줄이거나 정지시키는 기계요소.'},
+  {table:{head:['종류','어디를 눌러 멈추나'],rows:[
+    ['블록 브레이크','회전하는 <b>드럼의 바깥</b>을 블록으로 눌러 제동'],
+    ['밴드 브레이크','드럼 바깥에 <b>밴드</b>를 감아 조여서 제동'],
+    ['내확 브레이크(드럼 브레이크)','드럼 <b>안쪽</b>에서 브레이크 슈를 벌려 제동. 자동차'],
+    ['원판 브레이크(디스크 브레이크)','축과 함께 도는 <b>원판</b>을 양쪽에서 패드로 눌러 제동'],
+    ['자동 하중 브레이크','<b>화물을 내릴 때만</b> 작동하여 낙하 속도를 조절. 웜·나사·캠·원심 브레이크']]}},
+  {cau:'브레이크는 제동력이 클수록 <b>열</b>이 많이 납니다. 원판 브레이크가 자동차에 널리 쓰이는 이유는 <b>방열</b>이 잘 되기 때문입니다.'}
+]}
+
 ];
 
-/* ── 3) 설정 ── */
-const CFG = {
-  practiceN : 8,     // 연습 문항 수
-  examN     : 20,    // 종합시험 문항 수 (규약)
-  storeKey  : 'machine-element-master_v1',
-};
+/* ── 기계요소 그림 — 전부 SVG 로 직접 그린다(외부 이미지 링크는 언젠가 깨진다) ──
+   그림 이름은 캡션으로 쓰지 않는다. 매칭 게임에서 정답이 새기 때문이다. */
+var SV = 'viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"';
+var GY = '#94a3b8', LT = '#cbd5e1', DK = '#475569', ST = 'stroke="#475569" stroke-width="2"';
+
+function figGear(){
+  var t = '';
+  for (var i = 0; i < 16; i++)
+    t += '<rect x="55" y="9" width="10" height="16" rx="2" fill="' + LT + '" ' + ST +
+         ' transform="rotate(' + (i * 22.5) + ' 60 60)"/>';
+  return '<svg ' + SV + '>' + t +
+    '<circle cx="60" cy="60" r="37" fill="' + LT + '" ' + ST + '/>' +
+    '<circle cx="60" cy="60" r="13" fill="#fff" ' + ST + '/></svg>';
+}
+function figBearing(){
+  var b = '';
+  for (var i = 0; i < 8; i++){
+    var a = i * Math.PI / 4;
+    b += '<circle cx="' + (60 + 33 * Math.cos(a)).toFixed(1) + '" cy="' + (60 + 33 * Math.sin(a)).toFixed(1) +
+         '" r="8" fill="' + GY + '" ' + ST + '/>';
+  }
+  return '<svg ' + SV + '>' +
+    '<circle cx="60" cy="60" r="48" fill="' + LT + '" ' + ST + '/>' +
+    '<circle cx="60" cy="60" r="41" fill="#fff" ' + ST + '/>' + b +
+    '<circle cx="60" cy="60" r="25" fill="' + LT + '" ' + ST + '/>' +
+    '<circle cx="60" cy="60" r="18" fill="#fff" ' + ST + '/></svg>';
+}
+function figBolt(){
+  return '<svg ' + SV + '>' +
+    '<polygon points="60,8 88,24 88,56 60,72 32,56 32,24" fill="' + LT + '" ' + ST + '/>' +
+    '<rect x="48" y="66" width="24" height="46" fill="' + GY + '" ' + ST + '/>' +
+    '<path d="M48 76 L72 82 M48 88 L72 94 M48 100 L72 106" stroke="#fff" stroke-width="3"/></svg>';
+}
+function figSpring(){
+  var d = 'M34 108 ';
+  for (var i = 0; i < 5; i++){
+    var y = 108 - i * 19;
+    d += 'C34 ' + (y - 9) + ' 86 ' + (y - 9) + ' 86 ' + (y - 10) + ' C86 ' + (y - 20) + ' 34 ' + (y - 20) + ' 34 ' + (y - 19) + ' ';
+  }
+  return '<svg ' + SV + '><path d="' + d + '" fill="none" stroke="' + DK + '" stroke-width="6" stroke-linecap="round"/>' +
+    '<rect x="26" y="108" width="68" height="7" rx="3" fill="' + GY + '"/></svg>';
+}
+function figKey(){
+  return '<svg ' + SV + '>' +
+    '<rect x="10" y="62" width="100" height="34" rx="6" fill="' + LT + '" ' + ST + '/>' +
+    '<rect x="40" y="62" width="40" height="12" fill="#fff" ' + ST + '/>' +
+    '<rect x="40" y="26" width="40" height="24" rx="3" fill="' + DK + '"/>' +
+    '<path d="M60 52 L60 60" stroke="' + DK + '" stroke-width="2" stroke-dasharray="3 3"/></svg>';
+}
+function figSplitPin(){
+  return '<svg ' + SV + '>' +
+    '<circle cx="60" cy="26" r="17" fill="none" stroke="' + DK + '" stroke-width="7"/>' +
+    '<path d="M52 40 L44 108" fill="none" stroke="' + DK + '" stroke-width="6" stroke-linecap="round"/>' +
+    '<path d="M68 40 L80 100" fill="none" stroke="' + DK + '" stroke-width="6" stroke-linecap="round"/></svg>';
+}
+function figVPulley(){
+  return '<svg ' + SV + '>' +
+    '<path d="M14 30 L106 30 L106 96 L14 96 Z" fill="' + LT + '" ' + ST + '/>' +
+    '<path d="M40 30 L52 62 L68 62 L80 30" fill="#fff" ' + ST + '/>' +
+    '<path d="M42 20 L78 20 L68 44 L52 44 Z" fill="' + DK + '"/>' +
+    '<rect x="14" y="96" width="92" height="10" fill="' + GY + '" ' + ST + '/></svg>';
+}
+function figSprocket(){
+  /* 기어와 헷갈리지 않게 — 이는 사다리꼴로 크게, 둘레에 체인 롤러를 얹는다 */
+  var t = '';
+  for (var i = 0; i < 12; i++)
+    t += '<polygon points="53,16 67,16 63,34 57,34" fill="' + LT + '" ' + ST +
+         ' transform="rotate(' + (i * 30) + ' 60 60)"/>';
+  var c = '';
+  for (var j = 0; j < 12; j++){
+    var a = (j * 30 + 15) * Math.PI / 180;
+    c += '<circle cx="' + (60 + 52 * Math.cos(a)).toFixed(1) + '" cy="' + (60 + 52 * Math.sin(a)).toFixed(1) +
+         '" r="6" fill="' + DK + '"/>';
+  }
+  return '<svg ' + SV + '>' + c + t +
+    '<circle cx="60" cy="60" r="30" fill="' + LT + '" ' + ST + '/>' +
+    '<circle cx="60" cy="60" r="11" fill="#fff" ' + ST + '/></svg>';
+}
+function figCoupling(){
+  return '<svg ' + SV + '>' +
+    '<rect x="4" y="50" width="34" height="20" rx="4" fill="' + GY + '" ' + ST + '/>' +
+    '<rect x="82" y="50" width="34" height="20" rx="4" fill="' + GY + '" ' + ST + '/>' +
+    '<rect x="38" y="20" width="20" height="80" rx="4" fill="' + LT + '" ' + ST + '/>' +
+    '<rect x="62" y="20" width="20" height="80" rx="4" fill="' + LT + '" ' + ST + '/>' +
+    '<circle cx="60" cy="34" r="5" fill="#fff" ' + ST + '/>' +
+    '<circle cx="60" cy="60" r="5" fill="#fff" ' + ST + '/>' +
+    '<circle cx="60" cy="86" r="5" fill="#fff" ' + ST + '/></svg>';
+}
+function figCotter(){
+  return '<svg ' + SV + '>' +
+    '<rect x="4" y="48" width="52" height="24" rx="4" fill="' + GY + '" ' + ST + '/>' +
+    '<rect x="52" y="40" width="64" height="40" rx="6" fill="' + LT + '" ' + ST + '/>' +
+    '<polygon points="66,12 82,12 76,108 72,108" fill="' + DK + '"/></svg>';
+}
+
+var FIGS = [
+  { id:'gear',   name:'기어',        svg:figGear },
+  { id:'brg',    name:'구름 베어링',  svg:figBearing },
+  { id:'bolt',   name:'볼트',        svg:figBolt },
+  { id:'spring', name:'코일 스프링',  svg:figSpring },
+  { id:'key',    name:'묻힘 키',      svg:figKey },
+  { id:'spin',   name:'분할 핀',      svg:figSplitPin },
+  { id:'vplly',  name:'V 벨트 풀리',  svg:figVPulley },
+  { id:'sprk',   name:'스프로킷',     svg:figSprocket },
+  { id:'cpl',    name:'플랜지 커플링', svg:figCoupling },
+  { id:'ctr',    name:'코터',         svg:figCotter }
+];
+
+/* ── 문항 ── a 는 정답 보기의 번호(0부터)
+   ⚠ 발문·보기·해설 어디에도 정답을 흘리지 않는다. 발문은 한 값만 가리킨다. */
+var QUESTIONS = [
+/* 1단원 */
+{u:1,q:'기어·벨트·체인·풀리가 함께 묶이는 기계요소의 갈래는?',
+ ch:['결합용 기계요소','전동용 기계요소','관용 기계요소','제어용 기계요소'],a:1,
+ ex:'동력이나 운동을 전달하기 위해 쓰는 것이 전동용 기계요소입니다.'},
+{u:1,q:'볼트·너트·키·코터·핀·리벳이 함께 묶이는 갈래는?',
+ ch:['전동용 기계요소','축용 기계요소','결합용 기계요소','제어용 기계요소'],a:2,
+ ex:'두 개 이상의 기계 부품을 결합하거나 고정하는 데 쓰는 것이 결합용 기계요소입니다.'},
+{u:1,q:'파이프·파이프 이음·밸브가 속하는 갈래는?',
+ ch:['관용 기계요소','축용 기계요소','제어용 기계요소','전동용 기계요소'],a:0,
+ ex:'기체나 액체를 수송할 때 쓰는 것이 관용 기계요소입니다.'},
+{u:1,q:'브레이크와 스프링이 함께 묶이는 갈래는?',
+ ch:['결합용 기계요소','전동용 기계요소','관용 기계요소','제어용 기계요소'],a:3,
+ ex:'기계의 제동과 진동의 완충을 맡는 것이 제어용 기계요소입니다.'},
+{u:1,q:'다음 중 한 번 결합하면 부수지 않고는 풀 수 없는 것은?',
+ ch:['볼트와 너트','리벳','키','코터'],a:1,
+ ex:'리벳은 반영구적 체결입니다. 나머지는 풀었다 다시 조일 수 있는 임시적 체결입니다.'},
+{u:1,q:'축·베어링·클러치가 함께 묶이는 갈래는?',
+ ch:['축용 기계요소','전동용 기계요소','결합용 기계요소','관용 기계요소'],a:0,
+ ex:'회전체의 중심을 고정하거나 축을 연결·지지하는 것이 축용 기계요소입니다.'},
+/* 2단원 */
+{u:2,q:'나사가 1회전 할 때 축 방향으로 움직인 직선거리를 무엇이라 하는가?',
+ ch:['피치','리드','골지름','나사산'],a:1,
+ ex:'리드는 1회전 했을 때의 이동 거리이고, 피치는 이웃한 나사산 사이의 거리입니다.'},
+{u:2,q:'서로 인접한 나사산과 나사산 사이의 축 방향 거리를 무엇이라 하는가?',
+ ch:['리드','유효지름','피치','바깥지름'],a:2,
+ ex:'피치는 나사산 하나와 그 옆 나사산 사이의 거리입니다.'},
+{u:2,q:'피치가 2 mm 인 3줄 나사의 리드는 몇 mm 인가?',
+ ch:['2 mm','3 mm','5 mm','6 mm'],a:3,
+ ex:'리드 = 줄 수 × 피치 = 3 × 2 = 6 mm 입니다.'},
+{u:2,q:'다음 중 회전 운동을 직선 운동으로 바꾸어 동력을 전달하는 데 쓰는 나사는?',
+ ch:['삼각 나사','유니파이 나사','관용 나사','사각 나사'],a:3,
+ ex:'사각·사다리꼴·톱니·둥근·볼 나사가 운동용 나사입니다. 삼각·유니파이·관용 나사는 체결용입니다.'},
+{u:2,q:'M20 × 2.5 에서 20 이 뜻하는 것은?',
+ ch:['피치','바깥지름','줄 수','나사산의 각'],a:1,
+ ex:'M 다음의 숫자는 바깥지름(호칭 지름)이고, × 다음이 피치입니다.'},
+{u:2,q:'홈붙이 너트의 홈에 꽂아 너트가 아예 돌지 못하게 막는 부품은?',
+ ch:['와셔','분할 핀','평행 핀','키'],a:1,
+ ex:'분할 핀은 끝을 두 갈래로 벌려 너트의 풀림을 막습니다.'},
+/* 3단원 */
+{u:3,q:'축과 보스를 고정하여 회전력을 전달하는 결합용 기계요소는?',
+ ch:['키','코터','리벳','와셔'],a:0,
+ ex:'키는 축과 보스를 붙잡아 회전력을 전달합니다.'},
+{u:3,q:'축 방향으로 인장·압축 하중을 받는 두 로드를 잇는 쐐기 모양의 기계요소는?',
+ ch:['키','핀','코터','스플라인'],a:2,
+ ex:'코터는 축 방향의 힘을 전달합니다. 회전력을 전달하는 키와 구분해야 합니다.'},
+{u:3,q:'축 둘레에 여러 개의 이를 깎아 키보다 훨씬 큰 힘을 전달하는 것은?',
+ ch:['반달 키','안장 키','스플라인','평행 핀'],a:2,
+ ex:'스플라인과 세레이션은 이를 여러 개 깎아 접촉 면적을 늘린 것입니다.'},
+{u:3,q:'다음 중 보스에만 홈을 파서 전달할 수 있는 힘이 가장 작은 키는?',
+ ch:['묻힘 키','안장 키','접선 키','경사 키'],a:1,
+ ex:'안장 키(새들 키)는 축에 홈을 파지 않아 마찰로만 버티므로 힘이 가장 작습니다.'},
+{u:3,q:'부품의 위치를 정하는 데 쓰며 지름이 일정한 핀은?',
+ ch:['테이퍼 핀','분할 핀','스프링 핀','평행 핀'],a:3,
+ ex:'평행 핀은 지름이 일정하여 위치 결정에 씁니다.'},
+{u:3,q:'평행 키의 호칭 10 × 8 × 50 에서 50 이 뜻하는 것은?',
+ ch:['나비','높이','길이','기울기'],a:2,
+ ex:'키의 호칭은 나비 × 높이 × 길이 순서로 적습니다.'},
+/* 4단원 */
+{u:4,q:'두 축이 평행하지 않고 한 점에서 교차할 때 쓰는 축이음은?',
+ ch:['고정 커플링','올덤 커플링','유니버설 커플링','플렉시블 커플링'],a:2,
+ ex:'유니버설 커플링은 교차하는 두 축을 잇습니다.'},
+{u:4,q:'두 축이 평행하면서 약간 어긋난 경우에 쓰지만, 원심력 때문에 고속 회전에는 맞지 않는 축이음은?',
+ ch:['올덤 커플링','고정 커플링','유니버설 커플링','플렉시블 커플링'],a:0,
+ ex:'올덤 커플링은 원심력에 의해 추가 하중이 걸려 고속 회전에 적합하지 않습니다.'},
+{u:4,q:'운전 중에 두 축을 붙였다 뗄 수 있는 축이음은?',
+ ch:['고정 커플링','클러치','플렉시블 커플링','올덤 커플링'],a:1,
+ ex:'클러치는 필요할 때만 단속적으로 연결합니다. 커플링은 늘 붙어 있습니다.'},
+{u:4,q:'다음 축 가운데 주로 굽힘 하중을 받으며 차량의 바퀴를 지지하는 것은?',
+ ch:['전동축','스핀들','차축','크랭크축'],a:2,
+ ex:'차축은 주로 굽힘 하중을 받습니다. 전동축은 비틀림을 함께 받습니다.'},
+{u:4,q:'회전 운동을 왕복 운동으로 바꾸는 축은?',
+ ch:['차축','크랭크축','스핀들','전동축'],a:1,
+ ex:'크랭크축은 회전 운동과 왕복 운동을 서로 바꿉니다.'},
+{u:4,q:'두 축의 중심을 정확히 맞추기 어렵거나 진동·충격을 완화해야 할 때 쓰는 커플링은?',
+ ch:['고정 커플링','플렉시블 커플링','올덤 커플링','유니버설 커플링'],a:1,
+ ex:'플렉시블 커플링은 탄성체를 끼워 중심 어긋남과 충격을 흡수합니다.'},
+/* 5단원 */
+{u:5,q:'축 방향의 하중을 받도록 만들어진 베어링은?',
+ ch:['레이디얼 베어링','스러스트 베어링','미끄럼 베어링','구름 베어링'],a:1,
+ ex:'스러스트 베어링은 축 방향 하중을, 레이디얼 베어링은 축에 직각인 하중을 받습니다.'},
+{u:5,q:'베어링 호칭 6204 에서 안지름은 몇 mm 인가?',
+ ch:['4 mm','17 mm','20 mm','24 mm'],a:2,
+ ex:'안지름 번호가 04 이상이면 번호 × 5 이므로 4 × 5 = 20 mm 입니다.'},
+{u:5,q:'구름 베어링에서 전동체가 서로 닿지 않게 간격을 유지해 주는 부품은?',
+ ch:['내륜','외륜','리테이너','저널'],a:2,
+ ex:'리테이너(유지기)가 볼이나 롤러의 간격을 잡아 줍니다.'},
+{u:5,q:'베어링 호칭 6203 의 안지름은 몇 mm 인가?',
+ ch:['3 mm','15 mm','17 mm','20 mm'],a:2,
+ ex:'안지름 번호 00·01·02·03 은 각각 10·12·15·17 mm 로 정해져 있습니다.'},
+{u:5,q:'다음 중 미끄럼 베어링과 견주었을 때 구름 베어링의 특징으로 옳은 것은?',
+ ch:['시동할 때 마찰이 더 크다','규격품이라 교환이 쉽다','소음과 진동이 거의 없다','충격 하중에 더 강하다'],a:1,
+ ex:'구름 베어링은 표준 규격품이라 같은 번호로 바꿔 끼울 수 있습니다.'},
+{u:5,q:'베어링이 닿는 축 부분을 무엇이라 하는가?',
+ ch:['보스','저널','내륜','전동체'],a:1,
+ ex:'베어링이 받쳐 주는 축의 그 부분을 저널이라고 합니다.'},
+/* 6단원 */
+{u:6,q:'맞물린 두 기어 가운데 잇수가 적은 쪽을 무엇이라 부르는가?',
+ ch:['피니언','랙','웜','스프로킷'],a:0,
+ ex:'큰 쪽을 기어, 작은 쪽을 피니언이라고 합니다.'},
+{u:6,q:'모듈 3, 잇수 40 인 기어의 피치원 지름은 몇 mm 인가?',
+ ch:['13.3 mm','43 mm','120 mm','360 mm'],a:2,
+ ex:'D = m × Z = 3 × 40 = 120 mm 입니다.'},
+{u:6,q:'잇수 25 인 기어가 800 rpm 으로 잇수 50 인 기어를 돌릴 때, 잇수 50 인 기어의 회전수는?',
+ ch:['200 rpm','400 rpm','800 rpm','1600 rpm'],a:1,
+ ex:'n₁ × Z₁ = n₂ × Z₂ 이므로 800 × 25 = n₂ × 50, n₂ = 400 rpm 입니다.'},
+{u:6,q:'회전 운동을 직선 운동으로 바꾸는 데 쓰이는 기어 짝은?',
+ ch:['베벨 기어','웜 기어','랙과 피니언','헬리컬 기어'],a:2,
+ ex:'랙은 이가 직선으로 늘어선 기어여서 피니언이 돌면 랙이 곧게 움직입니다.'},
+{u:6,q:'다음 중 두 축이 서로 교차할 때 쓰는 기어는?',
+ ch:['스퍼 기어','베벨 기어','웜 기어','내접 기어'],a:1,
+ ex:'베벨 기어 계열이 교차하는 두 축에 쓰입니다. 스퍼·내접은 평행, 웜은 어긋난 축입니다.'},
+{u:6,q:'인벌류트 치형과 견주었을 때 사이클로이드 치형의 특징으로 옳은 것은?',
+ ch:['중심거리 오차를 잘 허용한다','언더컷이 발생하지 않는다','가공이 쉽다','일반 동력 전달에 널리 쓰인다'],a:1,
+ ex:'사이클로이드 치형은 언더컷이 생기지 않고 소음이 작아 정밀 기계에 씁니다.'},
+{u:6,q:'모듈 2, 잇수 30 과 잇수 50 인 두 기어를 맞물릴 때 중심 거리는 몇 mm 인가?',
+ ch:['40 mm','80 mm','160 mm','320 mm'],a:1,
+ ex:'D₁ = 60, D₂ = 100 이므로 C = (60 + 100) ÷ 2 = 80 mm 입니다.'},
+/* 7단원 */
+{u:7,q:'평벨트를 엇걸기로 걸었을 때 두 축의 회전 방향은?',
+ ch:['서로 같다','서로 반대다','한쪽만 멈춘다','속도에 따라 달라진다'],a:1,
+ ex:'엇걸기는 벨트를 꼬아 거는 방식이라 종동축이 반대로 돕니다.'},
+{u:7,q:'벨트 안쪽과 풀리에 이를 만들어 미끄럼 없이 정확한 속도비로 전달하는 벨트는?',
+ ch:['평벨트','V 벨트','타이밍 벨트','로프'],a:2,
+ ex:'타이밍 벨트는 기어처럼 맞물려 미끄러지지 않습니다.'},
+{u:7,q:'지름 200 mm 풀리가 600 rpm 으로 돌며 지름 400 mm 풀리를 돌릴 때, 지름 400 mm 풀리의 회전수는?',
+ ch:['150 rpm','300 rpm','600 rpm','1200 rpm'],a:1,
+ ex:'n₁ × D₁ = n₂ × D₂ 이므로 600 × 200 = n₂ × 400, n₂ = 300 rpm 입니다.'},
+{u:7,q:'체인을 걸어 동력을 전달하기 위해 이를 형성한 바퀴는?',
+ ch:['풀리','스프로킷','마찰차','플라이휠'],a:1,
+ ex:'스프로킷은 체인과 맞물려 회전하는 톱니바퀴입니다.'},
+{u:7,q:'다음 중 축 사이 거리가 10 m 이상으로 멀 때에도 동력을 전달할 수 있는 것은?',
+ ch:['기어 전동','로프 전동','타이밍 벨트 전동','마찰차 전동'],a:1,
+ ex:'로프 전동은 상당히 먼 거리까지 동력을 전달할 수 있습니다.'},
+{u:7,q:'소음이 적어 조용하지만 값이 비싸고 무거운 체인은?',
+ ch:['롤러 체인','사일런트 체인','블록 체인','핀틀 체인'],a:1,
+ ex:'사일런트 체인은 링크가 미끄러져 들어가 맞물리므로 조용합니다.'},
+{u:7,q:'벨트가 풀리에서 벗겨지는 것을 막기 위해 단면을 사다리꼴로 만든 벨트는?',
+ ch:['평벨트','V 벨트','타이밍 벨트','링크 벨트'],a:1,
+ ex:'V 벨트는 홈에 끼어 들어가 쐐기 작용을 하므로 잘 벗겨지지 않습니다.'},
+/* 8단원 */
+{u:8,q:'외부의 힘이 없어졌을 때 부품을 원래 위치로 되돌리는 데 쓰이는 기계요소는?',
+ ch:['스프링','브레이크','베어링','커플링'],a:0,
+ ex:'스프링은 탄성으로 복원력을 냅니다. 푸시버튼 스위치가 저절로 튀어 오르는 것이 그 예입니다.'},
+{u:8,q:'하중 300 N 을 걸었더니 15 mm 처졌다면 스프링 상수는?',
+ ch:['0.05 N/mm','20 N/mm','285 N/mm','4500 N/mm'],a:1,
+ ex:'k = W ÷ δ = 300 ÷ 15 = 20 N/mm 입니다.'},
+{u:8,q:'브레이크가 하는 일을 에너지의 관점에서 옳게 설명한 것은?',
+ ch:['운동 에너지를 전기 에너지로 저장한다','운동 에너지를 마찰에 의한 열에너지로 바꾼다','위치 에너지를 운동 에너지로 바꾼다','탄성 에너지를 축적했다가 되돌려 준다'],a:1,
+ ex:'브레이크는 마찰로 운동 에너지를 열로 바꾸어 버립니다.'},
+{u:8,q:'드럼 안쪽에서 브레이크 슈를 벌려 제동하는 방식은?',
+ ch:['블록 브레이크','밴드 브레이크','내확 브레이크','원판 브레이크'],a:2,
+ ex:'내확 브레이크(드럼 브레이크)는 드럼 안쪽을 밀어 제동합니다.'},
+{u:8,q:'화물을 내릴 때만 작동하여 낙하 속도를 조절하는 브레이크는?',
+ ch:['자동 하중 브레이크','블록 브레이크','원판 브레이크','밴드 브레이크'],a:0,
+ ex:'웜·나사·캠·원심 브레이크가 자동 하중 브레이크에 속합니다.'},
+{u:8,q:'자동차 뒤 차축에 쓰이며 여러 장을 겹쳐 만드는 스프링은?',
+ ch:['접시 스프링','겹판 스프링','태엽 스프링','토션 바'],a:1,
+ ex:'겹판 스프링은 판 스프링을 여러 장 겹쳐 하중을 견딥니다.'}
+];
+
+/* ── 게임 3 ── */
+var SPEC_Q = [
+{q:'M12 × 1.75 로 표시된 나사에서 1.75 가 뜻하는 것은?',
+ ch:['바깥지름 1.75 mm','피치 1.75 mm','줄 수 1.75','유효지름 1.75 mm'],a:1,
+ ex:'M 다음 숫자가 바깥지름, × 다음 숫자가 피치입니다.'},
+{q:'M12 로만 적혀 있고 × 뒤의 숫자가 없는 나사는 어떤 나사인가?',
+ ch:['왼나사','두 줄 나사','보통 나사','관용 나사'],a:2,
+ ex:'피치를 적지 않으면 그 지름의 보통 나사를 뜻합니다. 적혀 있으면 가는 나사입니다.'},
+{q:'나사 호칭 앞에 LH 가 붙어 있다면 무엇을 뜻하는가?',
+ ch:['왼나사','두 줄 나사','가는 나사','인치 나사'],a:0,
+ ex:'표시가 없으면 오른나사이고, LH 가 붙으면 왼나사입니다.'},
+{q:'베어링 호칭 6205 의 안지름은 몇 mm 인가?',
+ ch:['5 mm','20 mm','25 mm','30 mm'],a:2,
+ ex:'안지름 번호 05 는 5 × 5 = 25 mm 입니다.'},
+{q:'베어링 호칭 6202 의 안지름은 몇 mm 인가?',
+ ch:['10 mm','12 mm','15 mm','17 mm'],a:2,
+ ex:'00·01·02·03 은 각각 10·12·15·17 mm 로 정해져 있습니다.'},
+{q:'베어링 호칭 6204ZZ 에서 ZZ 가 뜻하는 것은?',
+ ch:['양쪽 실드','정밀도 등급','내부 틈새','재질 기호'],a:0,
+ ex:'Z 는 실드, ZZ 는 양쪽 실드입니다. UU 는 양쪽 실을 뜻합니다.'},
+{q:'베어링 호칭 6204 의 맨 앞 6 이 뜻하는 것은?',
+ ch:['치수 계열','안지름 번호','형식 번호','실드 기호'],a:2,
+ ex:'맨 앞 숫자가 형식 번호이고, 6 은 단열 깊은 홈 볼 베어링입니다.'},
+{q:'평행 키 12 × 8 × 60 에서 12 가 뜻하는 것은?',
+ ch:['나비','높이','길이','기울기'],a:0,
+ ex:'키의 호칭은 나비 × 높이 × 길이 순서입니다.'},
+{q:'V 벨트의 단면 크기를 나타내는 기호 가운데 가장 작은 것은?',
+ ch:['M','A','C','E'],a:0,
+ ex:'M · A · B · C · D · E 순으로 단면이 커집니다.'},
+{q:'테이퍼 핀의 기울기로 정해져 있는 값은?',
+ ch:['1/10','1/20','1/50','1/100'],a:2,
+ ex:'테이퍼 핀은 1/50 기울기입니다. 경사 키는 1/100 입니다.'}
+];
+
+/* ── 설정 ── */
+var CFG = { practiceN:8, examN:20, storeKey:'machine-element-master_v1' };
+var TOOL = '기계요소설계';
 
 /* ══════════════ 여기부터는 대개 손대지 않습니다 ══════════════ */
+var $ = function (s) { return document.querySelector(s); };
+function el(h) { var d = document.createElement('div'); d.innerHTML = h.trim(); return d.firstElementChild; }
+function shuffle(a) { return a.map(function (v) { return [Math.random(), v]; })
+  .sort(function (x, y) { return x[0] - y[0]; }).map(function (v) { return v[1]; }); }
+function ri(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
 
-const $  = s => document.querySelector(s);
-const el = (h) => { const d=document.createElement('div'); d.innerHTML=h.trim(); return d.firstElementChild; };
-const shuffle = a => a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
-
-const ST = load();
-function load(){
-  try{ return Object.assign({wrong:[],done:{}}, JSON.parse(localStorage.getItem(CFG.storeKey)||'{}')); }
-  catch(e){ return {wrong:[],done:{}}; }
+var ST = load();
+function load() {
+  try { var o = JSON.parse(localStorage.getItem(CFG.storeKey) || '{}');
+        return { wrong: o.wrong || [], read: o.read || {} }; }
+  catch (e) { return { wrong: [], read: {} }; }
 }
-function save(){ try{ localStorage.setItem(CFG.storeKey, JSON.stringify(ST)); }catch(e){} }
+function save() { try { localStorage.setItem(CFG.storeKey, JSON.stringify(ST)); } catch (e) {} }
 
-let quiz = null;          // 지금 풀고 있는 세트
-let lastResult = null;    // 제출용 결과
+var quiz = null;
+var lastResult = null;
+var learnUnit = 1;
 
-/* ── 화면 전환 ── */
-document.querySelectorAll('.tab').forEach(t=>{
-  t.onclick = ()=>{
-    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
+document.querySelectorAll('.tab').forEach(function (t) {
+  t.onclick = function () {
+    document.querySelectorAll('.tab').forEach(function (x) { x.classList.remove('on'); });
     t.classList.add('on');
     render(t.dataset.view);
   };
 });
+function goTab(v) { var b = document.querySelector('[data-view="' + v + '"]'); if (b) b.click(); }
 
-function render(view){
-  const v = $('#view');
+function render(view) {
+  var v = $('#view');
   v.innerHTML = '';
-  if(view==='learn')    return renderLearn(v);
-  if(view==='practice') return startQuiz(v,'practice');
-  if(view==='exam')     return startQuiz(v,'exam');
-  if(view==='wrong')    return renderWrong(v);
+  window.scrollTo(0, 0);
+  if (view === 'learn')    return renderLearn(v);
+  if (view === 'game')     return renderGameMenu(v);
+  if (view === 'practice') return startQuiz(v, 'practice');
+  if (view === 'exam')     return startQuiz(v, 'exam');
+  if (view === 'wrong')    return renderWrong(v);
 }
 
 /* ── 배우기 ── */
-function renderLearn(v){
-  LEARN.forEach(c=>{
-    v.appendChild(el(`<div class="card">
-      <span class="pill">${c.unit||''}</span>
-      <h3>${c.t}</h3>
-      <div class="body">${c.body}</div>
-    </div>`));
-  });
-  v.appendChild(el(`<div class="card row">
-    <b>다 읽었으면</b>
-    <button class="btn btn-primary" id="goPractice">✏️ 연습 ${CFG.practiceN}문항 풀어보기</button>
-  </div>`));
-  $('#goPractice').onclick = ()=>document.querySelector('[data-view="practice"]').click();
+function blockHtml(b) {
+  var h = '<div class="blk">';
+  if (b.h)   h += '<h4>' + b.h + '</h4>';
+  if (b.def) h += '<div class="def">' + b.def + '</div>';
+  if (b.p)   h += '<p>' + b.p + '</p>';
+  if (b.fml) h += '<div class="fml">' + b.fml + '</div>';
+  if (b.ul)  h += '<ul>' + b.ul.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
+  if (b.table) {
+    h += '<div class="tbox"><table><tr>' +
+         b.table.head.map(function (x) { return '<th>' + x + '</th>'; }).join('') + '</tr>' +
+         b.table.rows.map(function (r) {
+           return '<tr>' + r.map(function (c) { return '<td>' + c + '</td>'; }).join('') + '</tr>';
+         }).join('') + '</table></div>';
+  }
+  if (b.cau) h += '<div class="cau">' + b.cau + '</div>';
+  return h + '</div>';
 }
 
-/* ── 문제 풀이 ──
+function renderLearn(v) {
+  var chips = el('<div class="chips"></div>');
+  UNITS.forEach(function (name, i) {
+    var n = i + 1;
+    var c = el('<button class="chip' + (n === learnUnit ? ' on' : '') + '">' +
+               (ST.read[n] ? '✅ ' : '') + name + '</button>');
+    c.onclick = function () { learnUnit = n; render('learn'); };
+    chips.appendChild(c);
+  });
+  v.appendChild(chips);
+
+  var list = TOPICS.filter(function (t) { return t.u === learnUnit; });
+  list.forEach(function (t) {
+    var h = '<div class="card"><span class="pill">' + UNITS[t.u - 1] + '</span>' +
+            '<h3>' + t.t + '</h3><p class="lead">' + (t.lead || '') + '</p>' +
+            t.body.map(blockHtml).join('') + '</div>';
+    v.appendChild(el(h));
+  });
+
+  var last = learnUnit >= UNITS.length;
+  var nav = el('<div class="card row">' +
+    '<b>' + (last ? '배우기를 다 봤습니다' : '이 단원을 다 읽었으면') + '</b>' +
+    (last ? '' : '<button class="btn btn-primary" id="nextU">다음 단원 →</button>') +
+    '<button class="btn" id="goGame">🎮 게임으로</button>' +
+    '<button class="btn" id="goPr">✏️ 연습 ' + CFG.practiceN + '문항</button></div>');
+  v.appendChild(nav);
+  if (!last) nav.querySelector('#nextU').onclick = function () {
+    ST.read[learnUnit] = 1; save(); learnUnit++; render('learn');
+  };
+  nav.querySelector('#goGame').onclick = function () { ST.read[learnUnit] = 1; save(); goTab('game'); };
+  nav.querySelector('#goPr').onclick   = function () { ST.read[learnUnit] = 1; save(); goTab('practice'); };
+}
+
+/* ══════════ 게임 ══════════ */
+function renderGameMenu(v) {
+  var m = el('<div class="gmenu"></div>');
+  [['ratio', '⚙️ 기어비 · 전동비 계산', '잇수와 지름으로 회전수를 구합니다. 8문항.'],
+   ['match', '🧩 그림 ↔ 이름 맞히기', '기계요소 그림을 보고 이름을 고릅니다. 10개.'],
+   ['spec',  '🔎 규격 읽기', 'M10×1.5 · 6204ZZ 처럼 적힌 규격을 읽습니다. 10문항.']
+  ].forEach(function (g) {
+    var c = el('<button class="gcard"><b>' + g[1] + '</b><span>' + g[2] + '</span></button>');
+    c.onclick = function () { startGame(g[0]); };
+    m.appendChild(c);
+  });
+  v.appendChild(m);
+  v.appendChild(el('<div class="card muted">게임 결과도 각각 따로 제출할 수 있습니다. ' +
+    '아직 개념이 낯설면 <b>📖 배우기</b> 를 먼저 보세요.</div>'));
+}
+
+function startGame(kind) {
+  var v = $('#view'); v.innerHTML = ''; window.scrollTo(0, 0);
+  if (kind === 'ratio') return ratioGame(v);
+  if (kind === 'match') return matchGame(v);
+  if (kind === 'spec')  return specGame(v);
+}
+
+/* ── 게임 1) 기어비 · 전동비 계산 ── */
+function makeRatio() {
+  var kind = pick(['gear', 'gear', 'belt', 'module', 'center']);
+  if (kind === 'gear') {
+    var z1 = pick([15, 18, 20, 24, 25, 30]);
+    var k  = pick([2, 3, 4, 5]);
+    var z2 = z1 * k;
+    var n1 = pick([600, 900, 1200, 1500, 1800]);
+    return { q: '잇수 <b>' + z1 + '</b> 인 기어가 <b>' + n1 + ' rpm</b> 으로 돌면서 잇수 <b>' + z2 +
+                '</b> 인 기어를 돌리고 있습니다. 잇수 ' + z2 + ' 인 기어의 회전수는?',
+             unit: 'rpm', hint: '맞물린 두 기어는 회전수와 잇수를 곱한 값이 서로 같습니다.',
+             a: n1 * z1 / z2, way: n1 + ' × ' + z1 + ' = n₂ × ' + z2 };
+  }
+  if (kind === 'belt') {
+    var d1 = pick([100, 150, 200, 250, 300]);
+    var kk = pick([2, 3, 4]);
+    var d2 = d1 * kk;
+    var m1 = pick([600, 900, 1200, 1440]);
+    return { q: '지름 <b>' + d1 + ' mm</b> 인 풀리가 <b>' + m1 + ' rpm</b> 으로 돌면서 벨트로 지름 <b>' +
+                d2 + ' mm</b> 인 풀리를 돌리고 있습니다. 지름 ' + d2 + ' mm 풀리의 회전수는?',
+             unit: 'rpm', hint: '벨트 전동에서도 회전수와 지름을 곱한 값이 서로 같습니다.',
+             a: m1 * d1 / d2, way: m1 + ' × ' + d1 + ' = n₂ × ' + d2 };
+  }
+  if (kind === 'module') {
+    var m = pick([1, 1.5, 2, 2.5, 3, 4]);
+    var z = pick([20, 24, 30, 36, 40, 50]);
+    return { q: '모듈이 <b>' + m + '</b> 이고 잇수가 <b>' + z + '</b> 인 기어의 피치원 지름은?',
+             unit: 'mm', hint: '피치원 지름은 모듈에 잇수를 곱해 구합니다.',
+             a: m * z, way: 'D = ' + m + ' × ' + z };
+  }
+  var mm = pick([2, 2.5, 3, 4]);
+  var za = pick([20, 24, 30]);
+  var zb = pick([40, 50, 60]);
+  return { q: '모듈이 <b>' + mm + '</b> 인 잇수 <b>' + za + '</b> 기어와 잇수 <b>' + zb +
+              '</b> 기어를 맞물릴 때 두 축의 중심 거리는?',
+           unit: 'mm', hint: '두 기어의 피치원 지름을 각각 구한 뒤 더해서 반으로 나눕니다.',
+           a: (mm * za + mm * zb) / 2,
+           way: '(' + (mm * za) + ' + ' + (mm * zb) + ') ÷ 2' };
+}
+
+function ratioGame(v) {
+  var G = { i: 0, correct: 0, n: 8, wrong: [], t0: Date.now(), list: [] };
+  for (var i = 0; i < G.n; i++) G.list.push(makeRatio());
+  drawRatio();
+
+  function drawRatio() {
+    var q = G.list[G.i];
+    v.innerHTML = '';
+    v.appendChild(el('<div class="progress"><i style="width:' + (G.i / G.n * 100) + '%"></i></div>'));
+    var c = el('<div class="card">' +
+      '<div class="qnum">⚙️ 기어비 · 전동비 ' + (G.i + 1) + ' / ' + G.n +
+      ' <span class="pill" style="margin-left:6px">' + G.correct + '개 맞힘</span></div>' +
+      '<div class="qtext">' + q.q + '</div>' +
+      '<div class="ansrow"><input id="ans" type="number" step="any" inputmode="decimal" placeholder="숫자만">' +
+      '<span class="unit">' + q.unit + '</span>' +
+      '<button class="btn btn-primary" id="chk">확인</button></div>' +
+      '<div class="hintbox">💡 ' + q.hint + '</div>' +
+      '<div id="exp"></div></div>');
+    v.appendChild(c);
+    var input = c.querySelector('#ans');
+    var btn   = c.querySelector('#chk');
+    btn.onclick = function () { judge(input, btn); };
+    input.addEventListener('keydown', function (e) { if (e.key === 'Enter') judge(input, btn); });
+    try { input.focus(); } catch (e) {}
+  }
+
+  function judge(input, btn) {
+    if (btn.disabled) return;                 // 채점은 1회
+    var q  = G.list[G.i];
+    var raw = (input.value || '').trim();
+    if (raw === '') { try { if (window.FX) FX.shake(input); } catch (e) {} return; }
+    var got = parseFloat(raw);
+    var ok  = isFinite(got) && Math.abs(got - q.a) < 0.05;
+    btn.disabled = true; input.disabled = true;
+    if (ok) G.correct++;
+    else {
+      G.wrong.push(q.q.replace(/<[^>]+>/g, '').slice(0, 30) + '… → ' + q.a + ' ' + q.unit);
+      pushWrongRaw('기어비 계산', q.q, String(q.a) + ' ' + q.unit, raw, q.way + ' = ' + q.a + ' ' + q.unit);
+    }
+    try { if (window.FX) ok ? FX.ok(btn) : FX.no(btn); } catch (e) {}
+    var exp = v.querySelector('#exp');
+    exp.appendChild(el('<div class="explain"><b>' + (ok ? '맞았습니다' : '정답은 ' + q.a + ' ' + q.unit) +
+      '</b><br>' + q.way + ' = <b>' + q.a + ' ' + q.unit + '</b></div>'));
+    var nx = el('<div class="row" style="margin-top:12px"><button class="btn btn-primary">' +
+      (G.i + 1 >= G.n ? '결과 보기' : '다음 문제 →') + '</button></div>');
+    exp.appendChild(nx);
+    nx.querySelector('button').onclick = function () {
+      G.i++;
+      if (G.i >= G.n) return gameFinish(v, '기어비 계산', G.correct, G.n, G.wrong, G.t0);
+      drawRatio();
+    };
+  }
+}
+
+/* ── 게임 2) 그림 ↔ 이름 맞히기 ── */
+function matchGame(v) {
+  var pool = shuffle(FIGS.slice());
+  var G = { round: 0, correct: 0, tries: 0, wrong: [], t0: Date.now(), rounds: [pool.slice(0, 5), pool.slice(5, 10)] };
+  drawRound();
+
+  function drawRound() {
+    var set = G.rounds[G.round];
+    var names = shuffle(set.map(function (f) { return f.name; }));
+    var sel = null, done = 0;
+    v.innerHTML = '';
+    v.appendChild(el('<div class="progress"><i style="width:' + (G.round / 2 * 100) + '%"></i></div>'));
+    var c = el('<div class="card">' +
+      '<div class="qnum">🧩 그림 ↔ 이름 ' + (G.round + 1) + ' / 2' +
+      ' <span class="pill" style="margin-left:6px">' + G.correct + '개 맞힘</span></div>' +
+      '<div class="qtext">그림을 하나 고른 뒤, 아래에서 그 이름을 고르세요.</div>' +
+      '<div class="mgrid" id="mg"></div><div class="names" id="nm"></div>' +
+      '<div id="exp"></div></div>');
+    v.appendChild(c);
+
+    var mg = c.querySelector('#mg'), nmw = c.querySelector('#nm');
+    set.forEach(function (f) {
+      var b = el('<button class="fig">' + f.svg() + '<div class="cap"></div></button>');
+      b.dataset.id = f.id;
+      b.onclick = function () {
+        if (b.classList.contains('done')) return;
+        mg.querySelectorAll('.fig').forEach(function (x) { x.classList.remove('sel'); });
+        b.classList.add('sel'); sel = b;
+      };
+      mg.appendChild(b);
+    });
+    names.forEach(function (n) {
+      var b = el('<button class="nm">' + n + '</button>');
+      b.onclick = function () {
+        if (b.classList.contains('done')) return;
+        if (!sel) { try { if (window.FX) FX.shake(b); } catch (e) {} return; }
+        var want = FIGS.filter(function (f) { return f.id === sel.dataset.id; })[0];
+        G.tries++;
+        if (want.name === n) {
+          G.correct++; done++;
+          sel.classList.remove('sel'); sel.classList.add('done');
+          sel.querySelector('.cap').textContent = n;
+          b.classList.add('done');
+          var cnt = c.querySelector('.qnum .pill');
+          if (cnt) cnt.textContent = G.correct + '개 맞힘';
+          try { if (window.FX) FX.ok(b); } catch (e) {}
+          sel = null;
+          if (done === set.length) {
+            var nx = el('<div class="row" style="margin-top:12px"><button class="btn btn-primary">' +
+              (G.round + 1 >= 2 ? '결과 보기' : '다음 묶음 →') + '</button></div>');
+            c.querySelector('#exp').appendChild(nx);
+            nx.querySelector('button').onclick = function () {
+              G.round++;
+              if (G.round >= 2) {
+                var pctBase = Math.max(G.tries, G.correct);
+                return gameFinish(v, '그림 이름 맞히기', G.correct, pctBase, G.wrong, G.t0, 10);
+              }
+              drawRound();
+            };
+          }
+        } else {
+          G.wrong.push(want.name + ' 을(를) ' + n + ' 으로 고름');
+          pushWrongRaw('그림 이름 맞히기',
+                       '<span class="wfig">' + want.svg() + '</span> 이 그림의 이름은?', want.name, n,
+                       '그림의 이름은 ' + want.name + ' 입니다. 배우기에서 다시 확인해 보세요.');
+          try { if (window.FX) FX.no(b); } catch (e) {}
+        }
+      };
+      nmw.appendChild(b);
+    });
+  }
+}
+
+/* ── 게임 3) 규격 읽기 ── */
+function specGame(v) {
+  var list = shuffle(SPEC_Q.slice());
+  var G = { i: 0, correct: 0, wrong: [], t0: Date.now(), n: list.length };
+  draw();
+
+  function draw() {
+    var q = list[G.i];
+    v.innerHTML = '';
+    v.appendChild(el('<div class="progress"><i style="width:' + (G.i / G.n * 100) + '%"></i></div>'));
+    var c = el('<div class="card">' +
+      '<div class="qnum">🔎 규격 읽기 ' + (G.i + 1) + ' / ' + G.n +
+      ' <span class="pill" style="margin-left:6px">' + G.correct + '개 맞힘</span></div>' +
+      '<div class="qtext">' + q.q + '</div><div id="chs"></div><div id="exp"></div></div>');
+    v.appendChild(c);
+    var chs = c.querySelector('#chs');
+    q.ch.forEach(function (t, idx) {
+      var b = el('<button class="choice">' + (idx + 1) + '. ' + t + '</button>');
+      b.onclick = function () {
+        if (b.disabled) return;
+        var ok = idx === q.a;
+        c.querySelectorAll('.choice').forEach(function (x, i2) {
+          x.disabled = true;
+          if (i2 === q.a) x.classList.add('correct');
+          if (i2 === idx) x.classList.add('picked', ok ? 'correct' : 'wrong');
+        });
+        if (ok) G.correct++;
+        else {
+          G.wrong.push(q.q.slice(0, 26) + '… → 정답 ' + (q.a + 1) + '번');
+          pushWrongRaw('규격 읽기', q.q, q.ch[q.a], q.ch[idx], q.ex);
+        }
+        try { if (window.FX) ok ? FX.ok(b) : FX.no(b); } catch (e) {}
+        var exp = c.querySelector('#exp');
+        exp.appendChild(el('<div class="explain"><b>' +
+          (ok ? '맞았습니다' : '정답은 ' + (q.a + 1) + '번') + '</b><br>' + q.ex + '</div>'));
+        var nx = el('<div class="row" style="margin-top:12px"><button class="btn btn-primary">' +
+          (G.i + 1 >= G.n ? '결과 보기' : '다음 문제 →') + '</button></div>');
+        exp.appendChild(nx);
+        nx.querySelector('button').onclick = function () {
+          G.i++;
+          if (G.i >= G.n) return gameFinish(v, '규격 읽기', G.correct, G.n, G.wrong, G.t0);
+          draw();
+        };
+      };
+      chs.appendChild(b);
+    });
+  }
+}
+
+function gameFinish(v, part, correct, total, wrong, t0, showTotal) {
+  var n   = showTotal || total;
+  var pct = Math.round(correct / total * 100);
+  if (pct > 100) pct = 100;
+  var sec = Math.round((Date.now() - t0) / 1000);
+  v.innerHTML = '';
+  v.appendChild(el('<div class="card" style="text-align:center">' +
+    '<div class="pill">🎮 ' + part + '</div>' +
+    '<div class="score">' + pct + '점</div>' +
+    '<div class="muted">' + n + '개 중 ' + correct + '개 정답 · ' +
+    Math.floor(sec / 60) + '분 ' + (sec % 60) + '초</div>' +
+    '<div id="rankBox" style="margin-top:12px"></div>' +
+    '<div id="rSubmitAnchor" style="margin-top:12px"></div></div>'));
+  mountSubmit(pct, correct, n, sec, part, wrong.map(function (w) { return w; }));
+  var again = el('<div class="card row"><b>이어서</b>' +
+    '<button class="btn btn-primary" id="ag">🔁 다시 하기</button>' +
+    '<button class="btn" id="bk">🎮 게임 목록</button>' +
+    '<button class="btn" id="ex">🏁 종합시험</button></div>');
+  v.appendChild(again);
+  again.querySelector('#ag').onclick = function () {
+    startGame(part === '기어비 계산' ? 'ratio' : part === '규격 읽기' ? 'spec' : 'match');
+  };
+  again.querySelector('#bk').onclick = function () { goTab('game'); };
+  again.querySelector('#ex').onclick = function () { goTab('exam'); };
+  celebrate(pct, part);
+}
+
+/* ══════════ 연습 · 종합시험 ══════════
    연습  : 고르는 즉시 정답·해설 공개, 점수 실시간, 연출 있음
    종합  : 아무것도 알려주지 않음, 점수 감춤, 연출 없음 (규약 2)  */
-function startQuiz(v, mode){
-  const n = mode==='exam' ? CFG.examN : CFG.practiceN;
-  quiz = { mode, i:0, correct:0, picks:[],
+function startQuiz(v, mode) {
+  var n = mode === 'exam' ? CFG.examN : CFG.practiceN;
+  quiz = { mode: mode, i: 0, correct: 0, picks: [],
            list: shuffle(QUESTIONS.slice()).slice(0, Math.min(n, QUESTIONS.length)),
            startTime: Date.now() };
-  if(!quiz.list.length){ v.appendChild(el('<div class="empty">문항이 아직 없습니다.</div>')); return; }
+  if (!quiz.list.length) { v.appendChild(el('<div class="empty">문항이 아직 없습니다.</div>')); return; }
   drawQ(v);
 }
 
-function drawQ(v){
-  const q = quiz.list[quiz.i];
-  const isExam = quiz.mode==='exam';
-  v.innerHTML='';
-  v.appendChild(el(`<div class="progress"><i style="width:${quiz.i/quiz.list.length*100}%"></i></div>`));
-  const card = el(`<div class="card">
-      <div class="qnum">${quiz.i+1} / ${quiz.list.length}
-        ${isExam ? '<span class="pill" style="margin-left:6px">채점은 마지막에</span>'
-                 : `<span class="pill" style="margin-left:6px">${quiz.correct}개 맞힘</span>`}</div>
-      <div class="qtext">${q.q}</div>
-      <div id="chs"></div>
-      <div id="exp"></div>
-    </div>`);
+function drawQ(v) {
+  var q = quiz.list[quiz.i];
+  var isExam = quiz.mode === 'exam';
+  v.innerHTML = '';
+  v.appendChild(el('<div class="progress"><i style="width:' + (quiz.i / quiz.list.length * 100) + '%"></i></div>'));
+  var card = el('<div class="card">' +
+    '<div class="qnum">' + (quiz.i + 1) + ' / ' + quiz.list.length +
+    (isExam ? ' <span class="pill" style="margin-left:6px">채점은 마지막에</span>'
+            : ' <span class="pill" style="margin-left:6px">' + quiz.correct + '개 맞힘</span>' +
+              ' <span class="pill" style="margin-left:4px">' + UNITS[q.u - 1] + '</span>') +
+    '</div><div class="qtext">' + q.q + '</div><div id="chs"></div><div id="exp"></div></div>');
   v.appendChild(card);
-
-  const chs = card.querySelector('#chs');
-  q.ch.forEach((c,idx)=>{
-    const b = el(`<button class="choice">${idx+1}. ${c}</button>`);
-    b.onclick = ()=>pick(v, idx, b);
+  var chs = card.querySelector('#chs');
+  q.ch.forEach(function (c, idx) {
+    var b = el('<button class="choice">' + (idx + 1) + '. ' + c + '</button>');
+    b.onclick = function () { pickAns(v, idx, b); };
     chs.appendChild(b);
   });
 }
 
-function pick(v, idx, btn){
-  const q = quiz.list[quiz.i];
-  const ok = idx === q.a;
-  quiz.picks.push({q, pick:idx, ok});
-  if(ok) quiz.correct++;
-  else   pushWrong(q, idx);
+function pickAns(v, idx, btn) {
+  if (btn.disabled) return;
+  var q = quiz.list[quiz.i];
+  var ok = idx === q.a;
+  quiz.picks.push({ q: q, pick: idx, ok: ok });
+  if (ok) quiz.correct++;
+  else pushWrong(q, idx);
 
-  if(quiz.mode==='exam'){                 // 종합시험 — 아무 표시 없이 다음으로
+  if (quiz.mode === 'exam') {
     quiz.i++;
-    if(quiz.i >= quiz.list.length) return finish(v);
+    if (quiz.i >= quiz.list.length) return finish(v);
     return drawQ(v);
   }
-
-  /* 연습 — 정답·해설 즉시 공개 + 연출 */
-  document.querySelectorAll('.choice').forEach((b,i)=>{
+  document.querySelectorAll('.choice').forEach(function (b, i) {
     b.disabled = true;
-    if(i===q.a) b.classList.add('correct');
-    if(i===idx) b.classList.add('picked', ok?'correct':'wrong');
+    if (i === q.a) b.classList.add('correct');
+    if (i === idx) b.classList.add('picked', ok ? 'correct' : 'wrong');
   });
-  try{ if(window.FX) ok ? FX.ok(btn) : FX.no(btn); }catch(e){ console.warn('FX', e); }
-
-  const exp = document.querySelector('#exp');
-  exp.appendChild(el(`<div class="explain"><b>${ok?'맞았습니다':'정답은 '+(q.a+1)+'번'}</b><br>${q.ex||''}</div>`));
-  const next = el(`<div class="row" style="margin-top:12px">
-      <button class="btn btn-primary">${quiz.i+1>=quiz.list.length?'결과 보기':'다음 문제 →'}</button></div>`);
+  try { if (window.FX) ok ? FX.ok(btn) : FX.no(btn); } catch (e) { console.warn('FX', e); }
+  var exp = document.querySelector('#exp');
+  exp.appendChild(el('<div class="explain"><b>' +
+    (ok ? '맞았습니다' : '정답은 ' + (q.a + 1) + '번') + '</b><br>' + (q.ex || '') + '</div>'));
+  var next = el('<div class="row" style="margin-top:12px"><button class="btn btn-primary">' +
+    (quiz.i + 1 >= quiz.list.length ? '결과 보기' : '다음 문제 →') + '</button></div>');
   exp.appendChild(next);
-  next.querySelector('button').onclick = ()=>{
+  next.querySelector('button').onclick = function () {
     quiz.i++;
-    if(quiz.i >= quiz.list.length) return finish(v);
+    if (quiz.i >= quiz.list.length) return finish(v);
     drawQ(v);
   };
 }
 
-function pushWrong(q, pick){
-  ST.wrong = ST.wrong.filter(w => w.q !== q.q);
-  ST.wrong.unshift({ unit:q.unit||'', q:q.q, ch:q.ch, a:q.a, pick, ex:q.ex||'', at:Date.now() });
+function pushWrong(q, pk) { pushWrongRaw(UNITS[q.u - 1], q.q, q.ch[q.a], q.ch[pk], q.ex || ''); }
+function pushWrongRaw(unit, q, right, mine, ex) {
+  ST.wrong = ST.wrong.filter(function (w) { return w.q !== q; });
+  ST.wrong.unshift({ unit: unit, q: q, right: right, mine: mine, ex: ex, at: Date.now() });
   ST.wrong = ST.wrong.slice(0, 100);
   save();
 }
 
-/* ── 끝난 뒤 ── */
-function finish(v){
-  const n   = quiz.list.length;
-  const pct = Math.round(quiz.correct / n * 100);
-  const sec = Math.round((Date.now() - quiz.startTime)/1000);
-  const part = quiz.mode==='exam' ? '종합시험' : '연습';
+function finish(v) {
+  var n   = quiz.list.length;
+  var pct = Math.round(quiz.correct / n * 100);
+  var sec = Math.round((Date.now() - quiz.startTime) / 1000);
+  var part = quiz.mode === 'exam' ? '종합시험' : '연습';
 
   v.innerHTML = '';
-  v.appendChild(el(`<div class="card" style="text-align:center">
-      <div class="score">${pct}점</div>
-      <div class="muted">${n}문항 중 ${quiz.correct}개 정답 · ${Math.floor(sec/60)}분 ${sec%60}초</div>
-      <div id="rankBox" style="margin-top:12px"></div>
-      <div id="rSubmitAnchor" style="margin-top:12px"></div>
-    </div>`));
+  v.appendChild(el('<div class="card" style="text-align:center">' +
+    '<div class="score">' + pct + '점</div>' +
+    '<div class="muted">' + n + '문항 중 ' + quiz.correct + '개 정답 · ' +
+    Math.floor(sec / 60) + '분 ' + (sec % 60) + '초</div>' +
+    '<div id="rankBox" style="margin-top:12px"></div>' +
+    '<div id="rSubmitAnchor" style="margin-top:12px"></div></div>'));
 
   /* 오답노트 — 종합시험은 여기서 처음으로 정답을 본다 */
-  const bad = quiz.picks.filter(p=>!p.ok);
-  if(bad.length){
+  var bad = quiz.picks.filter(function (p) { return !p.ok; });
+  if (bad.length) {
     v.appendChild(el('<div class="card"><h3>📕 틀린 문제</h3></div>'));
-    bad.forEach(p=>{
-      v.appendChild(el(`<div class="card">
-        <span class="pill">${p.q.unit||''}</span>
-        <div class="qtext">${p.q.q}</div>
-        <div class="muted">내가 고른 답 : ${p.pick+1}. ${p.q.ch[p.pick]}</div>
-        <div style="color:var(--ok);font-weight:700">정답 : ${p.q.a+1}. ${p.q.ch[p.q.a]}</div>
-        <div class="explain">${p.q.ex||''}</div>
-      </div>`));
+    bad.forEach(function (p) {
+      v.appendChild(el('<div class="card"><span class="pill">' + UNITS[p.q.u - 1] + '</span>' +
+        '<div class="qtext">' + p.q.q + '</div>' +
+        '<div class="muted">내가 고른 답 : ' + (p.pick + 1) + '. ' + p.q.ch[p.pick] + '</div>' +
+        '<div style="color:var(--ok);font-weight:700">정답 : ' + (p.q.a + 1) + '. ' + p.q.ch[p.q.a] + '</div>' +
+        '<div class="explain">' + (p.q.ex || '') + '</div></div>'));
     });
   }
 
-  /* 제출을 먼저 붙입니다 — 연출·계급에서 오류가 나도 제출 버튼은 살아 있어야 합니다.
-     (실제로 소리 재생이 막힌 환경에서 FX 가 던진 오류에 제출 버튼이 통째로 사라진 적이 있습니다) */
-  mountSubmit(pct, quiz.correct, n, sec, part, bad);
-
-  try{
-    if(window.FX && pct>=60){
-      FX.banner({ title: pct>=90?'훌륭합니다!':'통과!', sub:`${part} ${pct}점`,
-                  stars: FX.starsFor ? FX.starsFor(pct) : 0 });
-    }
-  }catch(e){ console.warn('FX', e); }
-  try{
-    if(window.Rank){
-      const res = Rank.award(pct, { mode:`기계요소설계 — ${part}` });   // RP 정산
-      $('#rankBox').innerHTML = Rank.resultBox(res);                     // 문자열 HTML 을 돌려줍니다
-    }
-  }catch(e){ console.warn('Rank', e); }
+  /* 제출을 먼저 붙인다 — 연출·계급에서 오류가 나도 제출 버튼은 살아 있어야 한다 */
+  mountSubmit(pct, quiz.correct, n, sec, part,
+              bad.map(function (p) { return UNITS[p.q.u - 1] + ' ' + p.q.q.slice(0, 22) + '… → 정답 ' + (p.q.a + 1) + '번'; }));
+  celebrate(pct, part);
 }
 
-/* ── 결과 제출 (규약 1) ──
-   mode 는 파트마다 다르게, wrong 은 번호가 아니라 "무엇을 틀렸는지" */
-function mountSubmit(pct, correct, total, sec, part, bad){
-  lastResult = {
-    mode   : `기계요소설계 — ${part}`,
-    score  : pct, correct, total,
-    wrong  : bad.map(p => `${p.q.unit||''} ${p.q.q.slice(0,24)}… → 정답 ${p.q.a+1}번`),
-    durationSec : sec,
-  };
-  const anchor = $('#rSubmitAnchor');
-  if(!(window.ResultCollector && ResultCollector.attach) || !anchor) return;
-  const btn = ResultCollector.attach(anchor, ()=>lastResult, {
-    id:'rcBtn', className:'btn btn-primary',
-    mode: lastResult.mode,
-    extra: [`기계요소설계 ${part} ${pct}점`],
+function celebrate(pct, part) {
+  try {
+    if (window.FX && pct >= 60) {
+      FX.banner({ title: pct >= 90 ? '훌륭합니다!' : '통과!', sub: part + ' ' + pct + '점',
+                  stars: FX.starsFor ? FX.starsFor(pct) : 0 });
+    }
+  } catch (e) { console.warn('FX', e); }
+  try {
+    if (window.Rank) {
+      var res = Rank.award(pct, { mode: TOOL + ' — ' + part });
+      var box = $('#rankBox'); if (box) box.innerHTML = Rank.resultBox(res);
+    }
+  } catch (e) { console.warn('Rank', e); }
+}
+
+/* ── 결과 제출 (규약 1) — mode 는 파트마다 다르게, wrong 은 무엇을 틀렸는지 ── */
+function mountSubmit(pct, correct, total, sec, part, wrongList) {
+  lastResult = { mode: TOOL + ' — ' + part, score: pct, correct: correct, total: total,
+                 wrong: wrongList || [], durationSec: sec };
+  var anchor = $('#rSubmitAnchor');
+  if (!(window.ResultCollector && ResultCollector.attach) || !anchor) return;
+  var btn = ResultCollector.attach(anchor, function () { return lastResult; }, {
+    id: 'rcBtn', className: 'btn btn-primary', mode: lastResult.mode,
+    extra: [TOOL + ' ' + part + ' ' + pct + '점']
   });
-  if(btn){ btn.style.width='100%'; btn.textContent = `📤 [${part}] 결과 제출`; }
+  if (btn) { btn.style.width = '100%'; btn.textContent = '📤 [' + part + '] 결과 제출'; }
 }
 
 /* ── 오답노트 (쌓인 것) ── */
-function renderWrong(v){
-  if(!ST.wrong.length){
-    v.appendChild(el('<div class="empty">🗒️ 아직 오답이 없어요!<br>연습이나 종합시험을 풀면 여기에 모입니다.</div>'));
+function renderWrong(v) {
+  if (!ST.wrong.length) {
+    v.appendChild(el('<div class="empty">🗒️ 아직 오답이 없어요!<br>게임·연습·종합시험을 풀면 여기에 모입니다.</div>'));
     return;
   }
-  v.appendChild(el(`<div class="card row">
-      <b>${ST.wrong.length}문항</b>
-      <button class="btn" id="clrWrong">비우기</button></div>`));
-  $('#clrWrong').onclick = ()=>{ ST.wrong=[]; save(); render('wrong'); };
-  ST.wrong.forEach(w=>{
-    v.appendChild(el(`<div class="card">
-      <span class="pill">${w.unit}</span>
-      <div class="qtext">${w.q}</div>
-      <div class="muted">내가 고른 답 : ${w.pick+1}. ${w.ch[w.pick]}</div>
-      <div style="color:var(--ok);font-weight:700">정답 : ${w.a+1}. ${w.ch[w.a]}</div>
-      <div class="explain">${w.ex}</div>
-    </div>`));
+  var head = el('<div class="card row"><b>' + ST.wrong.length + '개</b>' +
+    '<button class="btn" id="clrWrong">비우기</button></div>');
+  v.appendChild(head);
+  head.querySelector('#clrWrong').onclick = function () { ST.wrong = []; save(); render('wrong'); };
+  ST.wrong.forEach(function (w) {
+    v.appendChild(el('<div class="card"><span class="pill">' + w.unit + '</span>' +
+      '<div class="qtext">' + w.q + '</div>' +
+      '<div class="muted">내가 쓴 답 : ' + w.mine + '</div>' +
+      '<div style="color:var(--ok);font-weight:700">정답 : ' + w.right + '</div>' +
+      '<div class="explain">' + (w.ex || '') + '</div></div>'));
   });
 }
 
-$('#hdSub').textContent = `문항 ${QUESTIONS.length} · 개념 ${LEARN.length}`;
+$('#hdSub').textContent = '배우기 ' + UNITS.length + '단원 · 게임 3 · 문항 ' + QUESTIONS.length;
 render('learn');
 </script>
 
