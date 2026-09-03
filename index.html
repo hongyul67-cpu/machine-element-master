@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>기계요소설계</title>
+<!-- 수업용 「모두 같은 문제」 — 다른 공용 스크립트보다 먼저 -->
+<script src="https://hongyul67-cpu.github.io/links/fixorder.js"></script>
+<style>
+  :root{
+    --bg:#f5f6f8; --card:#fff; --line:#e2e5ea; --tx:#1c2430; --dim:#6b7684;
+    --pri:#2563eb; --ok:#12a150; --no:#e5484d; --warn:#f5a524;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--tx);
+       font:15px/1.65 "Pretendard","맑은 고딕",system-ui,sans-serif}
+  .wrap{max-width:860px;margin:0 auto;padding:16px 14px 90px}
+
+  header{display:flex;align-items:center;gap:10px;margin:6px 0 14px}
+  header h1{font-size:20px;margin:0;font-weight:800}
+  header .sub{color:var(--dim);font-size:13px}
+
+  /* 탭 — class-mode.js 가 .tab 을 인식합니다 */
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+  .tab{padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);
+       cursor:pointer;font-weight:700;font-size:14px;color:var(--dim)}
+  .tab.on{background:var(--pri);border-color:var(--pri);color:#fff}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+        padding:16px 18px;margin-bottom:12px}
+  .card h3{margin:0 0 8px;font-size:16px}
+  .card .body{color:#333}
+  .kw{background:#eef4ff;color:#1d4ed8;border-radius:6px;padding:1px 6px;font-weight:700}
+
+  .btn{border:1px solid var(--line);background:var(--card);border-radius:10px;
+       padding:10px 16px;font-weight:700;cursor:pointer;font-size:14px}
+  .btn-primary{background:var(--pri);border-color:var(--pri);color:#fff}
+  .btn:disabled{opacity:.5;cursor:default}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+  /* 문제 — class-mode.js 가 .choice / .explain 을 인식합니다 */
+  .qnum{color:var(--dim);font-size:13px;font-weight:700}
+  .qtext{font-size:17px;font-weight:700;margin:6px 0 12px;line-height:1.5}
+  .choice{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);
+          border-radius:10px;padding:12px 14px;margin-bottom:8px;cursor:pointer;font-size:15px}
+  .choice:hover{border-color:var(--pri)}
+  .choice.correct{border-color:var(--ok);background:#eafaf1}
+  .choice.wrong{border-color:var(--no);background:#fdeeee}
+  .choice.picked{border-width:2px}
+  .explain{background:#f8fafc;border-left:3px solid var(--pri);border-radius:0 8px 8px 0;
+           padding:10px 14px;margin-top:10px;color:#334}
+  .progress{height:8px;background:#e8ebf0;border-radius:99px;overflow:hidden;margin:10px 0 16px}
+  .progress > i{display:block;height:100%;background:var(--pri);width:0;transition:width .25s}
+
+  .empty{color:var(--dim);text-align:center;padding:34px 10px}
+  .score{font-size:34px;font-weight:900;letter-spacing:-1px}
+  .muted{color:var(--dim);font-size:13px}
+  .pill{display:inline-block;background:#eef1f5;border-radius:99px;padding:2px 10px;
+        font-size:12px;font-weight:700;color:var(--dim)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>기계요소설계</h1>
+    <span class="sub" id="hdSub"></span>
+  </header>
+
+  <div class="tabs">
+    <button class="tab on" data-view="learn">📖 배우기</button>
+    <button class="tab"    data-view="practice">✏️ 연습 8문항</button>
+    <button class="tab"    data-view="exam">🏁 종합시험 20문항</button>
+    <button class="tab"    data-view="wrong">📕 오답노트</button>
+  </div>
+
+  <div id="view"></div>
+</div>
+
+<script>
+/* ══════════════════════════════════════════════════════════════
+   기계요소설계
+   규약: https://github.com/hongyul67-cpu/links/blob/master/CONVENTIONS.md
+   고칠 곳은 아래 LEARN / QUESTIONS 두 배열뿐입니다.
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── 1) 배우기 — 정답을 다 보여 주는 단계. 테스트보다 반드시 앞에 ── */
+const LEARN = [
+  { unit:'1단원', t:'첫 번째 개념', body:
+    '교과서 표현을 그대로 쓰고, 필요하면 짧은 보충만 덧붙입니다. ' +
+    '핵심어는 <span class="kw">이렇게</span> 강조합니다.' },
+  { unit:'1단원', t:'두 번째 개념', body:
+    '그림이 필요하면 <b>SVG 를 직접 그려</b> 넣습니다(외부 이미지 링크는 깨집니다).' },
+];
+
+/* ── 2) 문항 — a 는 정답 보기의 번호(0부터) ──
+      ⚠ 발문·보기·해설 어디에도 정답을 흘리지 말 것.
+        캡션("절단선을 보고 고르시오")이 답을 알려 주는 사고가 실제로 있었습니다. */
+const QUESTIONS = [
+  { unit:'1단원',
+    q:'여기에 발문을 씁니다. 한 값만 가리키도록 씁니다.',
+    ch:['보기 1','보기 2','보기 3','보기 4'],
+    a:1,
+    ex:'왜 그 답인지 — 학생이 혼자 읽고 이해할 만큼.' },
+  { unit:'1단원',
+    q:'두 번째 문항.',
+    ch:['보기 1','보기 2','보기 3','보기 4'],
+    a:0,
+    ex:'해설.' },
+];
+
+/* ── 3) 설정 ── */
+const CFG = {
+  practiceN : 8,     // 연습 문항 수
+  examN     : 20,    // 종합시험 문항 수 (규약)
+  storeKey  : 'machine-element-master_v1',
+};
+
+/* ══════════════ 여기부터는 대개 손대지 않습니다 ══════════════ */
+
+const $  = s => document.querySelector(s);
+const el = (h) => { const d=document.createElement('div'); d.innerHTML=h.trim(); return d.firstElementChild; };
+const shuffle = a => a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+
+const ST = load();
+function load(){
+  try{ return Object.assign({wrong:[],done:{}}, JSON.parse(localStorage.getItem(CFG.storeKey)||'{}')); }
+  catch(e){ return {wrong:[],done:{}}; }
+}
+function save(){ try{ localStorage.setItem(CFG.storeKey, JSON.stringify(ST)); }catch(e){} }
+
+let quiz = null;          // 지금 풀고 있는 세트
+let lastResult = null;    // 제출용 결과
+
+/* ── 화면 전환 ── */
+document.querySelectorAll('.tab').forEach(t=>{
+  t.onclick = ()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
+    t.classList.add('on');
+    render(t.dataset.view);
+  };
+});
+
+function render(view){
+  const v = $('#view');
+  v.innerHTML = '';
+  if(view==='learn')    return renderLearn(v);
+  if(view==='practice') return startQuiz(v,'practice');
+  if(view==='exam')     return startQuiz(v,'exam');
+  if(view==='wrong')    return renderWrong(v);
+}
+
+/* ── 배우기 ── */
+function renderLearn(v){
+  LEARN.forEach(c=>{
+    v.appendChild(el(`<div class="card">
+      <span class="pill">${c.unit||''}</span>
+      <h3>${c.t}</h3>
+      <div class="body">${c.body}</div>
+    </div>`));
+  });
+  v.appendChild(el(`<div class="card row">
+    <b>다 읽었으면</b>
+    <button class="btn btn-primary" id="goPractice">✏️ 연습 ${CFG.practiceN}문항 풀어보기</button>
+  </div>`));
+  $('#goPractice').onclick = ()=>document.querySelector('[data-view="practice"]').click();
+}
+
+/* ── 문제 풀이 ──
+   연습  : 고르는 즉시 정답·해설 공개, 점수 실시간, 연출 있음
+   종합  : 아무것도 알려주지 않음, 점수 감춤, 연출 없음 (규약 2)  */
+function startQuiz(v, mode){
+  const n = mode==='exam' ? CFG.examN : CFG.practiceN;
+  quiz = { mode, i:0, correct:0, picks:[],
+           list: shuffle(QUESTIONS.slice()).slice(0, Math.min(n, QUESTIONS.length)),
+           startTime: Date.now() };
+  if(!quiz.list.length){ v.appendChild(el('<div class="empty">문항이 아직 없습니다.</div>')); return; }
+  drawQ(v);
+}
+
+function drawQ(v){
+  const q = quiz.list[quiz.i];
+  const isExam = quiz.mode==='exam';
+  v.innerHTML='';
+  v.appendChild(el(`<div class="progress"><i style="width:${quiz.i/quiz.list.length*100}%"></i></div>`));
+  const card = el(`<div class="card">
+      <div class="qnum">${quiz.i+1} / ${quiz.list.length}
+        ${isExam ? '<span class="pill" style="margin-left:6px">채점은 마지막에</span>'
+                 : `<span class="pill" style="margin-left:6px">${quiz.correct}개 맞힘</span>`}</div>
+      <div class="qtext">${q.q}</div>
+      <div id="chs"></div>
+      <div id="exp"></div>
+    </div>`);
+  v.appendChild(card);
+
+  const chs = card.querySelector('#chs');
+  q.ch.forEach((c,idx)=>{
+    const b = el(`<button class="choice">${idx+1}. ${c}</button>`);
+    b.onclick = ()=>pick(v, idx, b);
+    chs.appendChild(b);
+  });
+}
+
+function pick(v, idx, btn){
+  const q = quiz.list[quiz.i];
+  const ok = idx === q.a;
+  quiz.picks.push({q, pick:idx, ok});
+  if(ok) quiz.correct++;
+  else   pushWrong(q, idx);
+
+  if(quiz.mode==='exam'){                 // 종합시험 — 아무 표시 없이 다음으로
+    quiz.i++;
+    if(quiz.i >= quiz.list.length) return finish(v);
+    return drawQ(v);
+  }
+
+  /* 연습 — 정답·해설 즉시 공개 + 연출 */
+  document.querySelectorAll('.choice').forEach((b,i)=>{
+    b.disabled = true;
+    if(i===q.a) b.classList.add('correct');
+    if(i===idx) b.classList.add('picked', ok?'correct':'wrong');
+  });
+  try{ if(window.FX) ok ? FX.ok(btn) : FX.no(btn); }catch(e){ console.warn('FX', e); }
+
+  const exp = document.querySelector('#exp');
+  exp.appendChild(el(`<div class="explain"><b>${ok?'맞았습니다':'정답은 '+(q.a+1)+'번'}</b><br>${q.ex||''}</div>`));
+  const next = el(`<div class="row" style="margin-top:12px">
+      <button class="btn btn-primary">${quiz.i+1>=quiz.list.length?'결과 보기':'다음 문제 →'}</button></div>`);
+  exp.appendChild(next);
+  next.querySelector('button').onclick = ()=>{
+    quiz.i++;
+    if(quiz.i >= quiz.list.length) return finish(v);
+    drawQ(v);
+  };
+}
+
+function pushWrong(q, pick){
+  ST.wrong = ST.wrong.filter(w => w.q !== q.q);
+  ST.wrong.unshift({ unit:q.unit||'', q:q.q, ch:q.ch, a:q.a, pick, ex:q.ex||'', at:Date.now() });
+  ST.wrong = ST.wrong.slice(0, 100);
+  save();
+}
+
+/* ── 끝난 뒤 ── */
+function finish(v){
+  const n   = quiz.list.length;
+  const pct = Math.round(quiz.correct / n * 100);
+  const sec = Math.round((Date.now() - quiz.startTime)/1000);
+  const part = quiz.mode==='exam' ? '종합시험' : '연습';
+
+  v.innerHTML = '';
+  v.appendChild(el(`<div class="card" style="text-align:center">
+      <div class="score">${pct}점</div>
+      <div class="muted">${n}문항 중 ${quiz.correct}개 정답 · ${Math.floor(sec/60)}분 ${sec%60}초</div>
+      <div id="rankBox" style="margin-top:12px"></div>
+      <div id="rSubmitAnchor" style="margin-top:12px"></div>
+    </div>`));
+
+  /* 오답노트 — 종합시험은 여기서 처음으로 정답을 본다 */
+  const bad = quiz.picks.filter(p=>!p.ok);
+  if(bad.length){
+    v.appendChild(el('<div class="card"><h3>📕 틀린 문제</h3></div>'));
+    bad.forEach(p=>{
+      v.appendChild(el(`<div class="card">
+        <span class="pill">${p.q.unit||''}</span>
+        <div class="qtext">${p.q.q}</div>
+        <div class="muted">내가 고른 답 : ${p.pick+1}. ${p.q.ch[p.pick]}</div>
+        <div style="color:var(--ok);font-weight:700">정답 : ${p.q.a+1}. ${p.q.ch[p.q.a]}</div>
+        <div class="explain">${p.q.ex||''}</div>
+      </div>`));
+    });
+  }
+
+  /* 제출을 먼저 붙입니다 — 연출·계급에서 오류가 나도 제출 버튼은 살아 있어야 합니다.
+     (실제로 소리 재생이 막힌 환경에서 FX 가 던진 오류에 제출 버튼이 통째로 사라진 적이 있습니다) */
+  mountSubmit(pct, quiz.correct, n, sec, part, bad);
+
+  try{
+    if(window.FX && pct>=60){
+      FX.banner({ title: pct>=90?'훌륭합니다!':'통과!', sub:`${part} ${pct}점`,
+                  stars: FX.starsFor ? FX.starsFor(pct) : 0 });
+    }
+  }catch(e){ console.warn('FX', e); }
+  try{
+    if(window.Rank){
+      const res = Rank.award(pct, { mode:`기계요소설계 — ${part}` });   // RP 정산
+      $('#rankBox').innerHTML = Rank.resultBox(res);                     // 문자열 HTML 을 돌려줍니다
+    }
+  }catch(e){ console.warn('Rank', e); }
+}
+
+/* ── 결과 제출 (규약 1) ──
+   mode 는 파트마다 다르게, wrong 은 번호가 아니라 "무엇을 틀렸는지" */
+function mountSubmit(pct, correct, total, sec, part, bad){
+  lastResult = {
+    mode   : `기계요소설계 — ${part}`,
+    score  : pct, correct, total,
+    wrong  : bad.map(p => `${p.q.unit||''} ${p.q.q.slice(0,24)}… → 정답 ${p.q.a+1}번`),
+    durationSec : sec,
+  };
+  const anchor = $('#rSubmitAnchor');
+  if(!(window.ResultCollector && ResultCollector.attach) || !anchor) return;
+  const btn = ResultCollector.attach(anchor, ()=>lastResult, {
+    id:'rcBtn', className:'btn btn-primary',
+    mode: lastResult.mode,
+    extra: [`기계요소설계 ${part} ${pct}점`],
+  });
+  if(btn){ btn.style.width='100%'; btn.textContent = `📤 [${part}] 결과 제출`; }
+}
+
+/* ── 오답노트 (쌓인 것) ── */
+function renderWrong(v){
+  if(!ST.wrong.length){
+    v.appendChild(el('<div class="empty">🗒️ 아직 오답이 없어요!<br>연습이나 종합시험을 풀면 여기에 모입니다.</div>'));
+    return;
+  }
+  v.appendChild(el(`<div class="card row">
+      <b>${ST.wrong.length}문항</b>
+      <button class="btn" id="clrWrong">비우기</button></div>`));
+  $('#clrWrong').onclick = ()=>{ ST.wrong=[]; save(); render('wrong'); };
+  ST.wrong.forEach(w=>{
+    v.appendChild(el(`<div class="card">
+      <span class="pill">${w.unit}</span>
+      <div class="qtext">${w.q}</div>
+      <div class="muted">내가 고른 답 : ${w.pick+1}. ${w.ch[w.pick]}</div>
+      <div style="color:var(--ok);font-weight:700">정답 : ${w.a+1}. ${w.ch[w.a]}</div>
+      <div class="explain">${w.ex}</div>
+    </div>`));
+  });
+}
+
+$('#hdSub').textContent = `문항 ${QUESTIONS.length} · 개념 ${LEARN.length}`;
+render('learn');
+</script>
+
+<!-- 공용 위젯 — 순서 그대로 두세요 (규약 1 · 3 · 3-1) -->
+<script src="https://hongyul67-cpu.github.io/links/collector.js"  data-tool="기계요소설계"></script>
+<script src="https://hongyul67-cpu.github.io/links/fx.js"></script>
+<script src="https://hongyul67-cpu.github.io/links/rank.js"       data-tool="기계요소설계" data-pace="class"></script>
+<script src="https://hongyul67-cpu.github.io/links/class-mode.js"></script>
+<script src="https://hongyul67-cpu.github.io/links/reset.js"></script>
+<script src="https://hongyul67-cpu.github.io/links/backbar.js"></script>
+</body>
+</html>
