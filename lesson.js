@@ -6,8 +6,8 @@
      그 둘은 3학년 스마트팩토리과 「기계요소설계」 핵심요약 · 전자 기계 이론 교과서 Ⅱ단원 ·
      한국산업인력공단 훈련교재 「기계요소설계」(7장 237쪽) 를 대조해 만든 것이다(README 참고).
      여기서는 그 내용을 교실 화면용으로 옮겨 담기만 했다. 새 수치·새 규격을 지어내지 않았다.
-   ▸ 그림은 도구가 이미 가진 SVG 10종(figGear … figCotter)을 그대로 부른다.
-     계산식을 눈으로 보여야 하는 자리 6개만 아래 「슬라이드에만 있는 그림」에 새로 그렸다.
+   ▸ 그림은 도구가 이미 가진 SVG 10종(figGear … figCotter)을 그대로 부르고,
+     나머지는 배우기 카드와 같은 그림 모음 figs.js(links/fig.js 로 그림)를 부른다(2026-09-30 그림13).
    ▸ 배우기 카드(TOPICS)는 그대로 둔다. 이것은 별개의 한 벌이다.
    ══════════════════════════════════════════════════════════════ */
 (function () {
@@ -43,123 +43,25 @@ function sq(fn) {
   };
 }
 
-/* ── 슬라이드에만 있는 그림 6개 ──
-   배우기 카드에서 글로만 설명되던 자리다. 계산식은 그림으로 봐야 한 번에 들어온다. */
-function W(w, h, body) {
-  return '<div class="mfig wide"><svg viewBox="0 0 ' + w + ' ' + h + '" ' +
-         'xmlns="http://www.w3.org/2000/svg">' + body + '</svg></div>';
+/* ── 그림 모음 figs.js 의 그림 (그림13 · 2026-09-30) ──
+   예전에 여기서만 그리던 6장(pitch · pcd · load · belt · stress · fit)은 figs.js 로 옮겼다 —
+   배우기 카드와 같은 그림을 같이 쓴다. 그림이 없던 장에도 같은 주제 그림을 붙였다.
+   슬라이드에는 빈칸({{ }})과 퀴즈가 있으므로 정답이 되는 이름표(ans)는 가리고 띄운다(labels:false → ?). */
+function fg(key) {
+  return function () {
+    return (window.FIG && FIG.has(key)) ? '<div class="mfig wide">' + FIG.svgOf(key, { labels: false }) + '</div>' : '';
+  };
 }
-var INK = '#1c2430', LN = '#475569', FILL = '#cbd5e1', ACC = '#2563eb', RED = '#dc2626';
-function tx(x, y, s, o) {
-  o = o || {};
-  return '<text x="' + x + '" y="' + y + '" text-anchor="' + (o.a || 'middle') +
-         '" font-size="' + (o.s || 17) + '" font-weight="' + (o.w || 700) +
-         '" fill="' + (o.c || INK) + '">' + s + '</text>';
-}
-function dim(x1, x2, y, label, col) {
-  col = col || ACC;
-  return '<path d="M' + x1 + ' ' + (y - 7) + ' L' + x1 + ' ' + (y + 7) + ' M' + x2 + ' ' + (y - 7) +
-         ' L' + x2 + ' ' + (y + 7) + '" stroke="' + col + '" stroke-width="2"/>' +
-         '<path d="M' + x1 + ' ' + y + ' L' + x2 + ' ' + y + '" stroke="' + col + '" stroke-width="2"/>' +
-         tx((x1 + x2) / 2, y - 12, label, { c: col, s: 16 });
-}
-
-var NEW = {};
-
-/* ① 나사 — 피치와 리드 */
-(function () {
-  function zig(x0, y0, p, n) {
-    var d = 'M' + x0 + ' ' + y0, x = x0;
-    for (var i = 0; i < n; i++) {
-      d += ' L' + (x + p / 2) + ' ' + (y0 - 26) + ' L' + (x + p) + ' ' + y0;
-      x += p;
-    }
-    return '<path d="' + d + '" fill="none" stroke="' + LN + '" stroke-width="3"/>';
-  }
-  NEW.pitch = W(560, 190,
-    '<rect x="24" y="118" width="228" height="18" fill="' + FILL + '" stroke="' + LN + '" stroke-width="2"/>' +
-    zig(24, 118, 38, 6) + dim(24, 62, 158, '피치 p') + dim(24, 62, 96, '리드 L') +
-    tx(138, 182, '한 줄 나사 &#8212; L = p', { s: 16, c: LN }) +
-    '<rect x="308" y="118" width="228" height="18" fill="' + FILL + '" stroke="' + LN + '" stroke-width="2"/>' +
-    zig(308, 118, 38, 6) + dim(308, 346, 158, 'p') + dim(308, 384, 96, '리드 L', RED) +
-    tx(422, 182, '두 줄 나사 &#8212; L = 2p', { s: 16, c: LN }) +
-    tx(280, 32, 'L = 줄 수 n &#215; 피치 p', { s: 21, c: ACC }));
-})();
-
-/* ② 기어 — 피치원과 중심거리 */
-NEW.pcd = W(560, 230,
-  '<circle cx="170" cy="118" r="78" fill="none" stroke="' + ACC + '" stroke-width="2.5" stroke-dasharray="7 5"/>' +
-  '<circle cx="170" cy="118" r="92" fill="none" stroke="' + FILL + '" stroke-width="2"/>' +
-  '<circle cx="398" cy="118" r="50" fill="none" stroke="' + ACC + '" stroke-width="2.5" stroke-dasharray="7 5"/>' +
-  '<circle cx="398" cy="118" r="64" fill="none" stroke="' + FILL + '" stroke-width="2"/>' +
-  '<circle cx="170" cy="118" r="4" fill="' + INK + '"/><circle cx="398" cy="118" r="4" fill="' + INK + '"/>' +
-  '<path d="M170 118 L248 118" stroke="' + LN + '" stroke-width="2"/>' +
-  '<path d="M398 118 L448 118" stroke="' + LN + '" stroke-width="2"/>' +
-  tx(206, 110, 'D&#8321;/2', { s: 15, c: LN }) + tx(424, 110, 'D&#8322;/2', { s: 15, c: LN }) +
-  dim(170, 398, 214, '중심거리 C') +
-  tx(170, 26, '큰 쪽 = 기어', { s: 17, c: LN }) + tx(398, 26, '작은 쪽 = 피니언', { s: 17, c: LN }) +
-  tx(280, 52, 'D = m &#215; Z &nbsp;&nbsp; C = (D&#8321; + D&#8322;) &#247; 2', { s: 20, c: ACC }));
-
-/* ③ 베어링 — 하중의 방향 */
-NEW.load = W(560, 200,
-  '<rect x="60" y="86" width="180" height="26" rx="4" fill="' + FILL + '" stroke="' + LN + '" stroke-width="2"/>' +
-  '<rect x="126" y="66" width="48" height="66" rx="5" fill="none" stroke="' + LN + '" stroke-width="3"/>' +
-  '<path d="M150 20 L150 58" stroke="' + RED + '" stroke-width="4"/>' +
-  '<path d="M150 64 l-8 -14 l16 0 Z" fill="' + RED + '"/>' +
-  tx(150, 172, '레이디얼 하중', { s: 17, c: RED }) + tx(150, 192, '축에 직각', { s: 15, c: LN }) +
-  '<rect x="330" y="86" width="180" height="26" rx="4" fill="' + FILL + '" stroke="' + LN + '" stroke-width="2"/>' +
-  '<rect x="396" y="66" width="48" height="66" rx="5" fill="none" stroke="' + LN + '" stroke-width="3"/>' +
-  '<path d="M300 99 L382 99" stroke="' + ACC + '" stroke-width="4"/>' +
-  '<path d="M390 99 l-14 -8 l0 16 Z" fill="' + ACC + '"/>' +
-  tx(420, 172, '스러스트 하중', { s: 17, c: ACC }) + tx(420, 192, '축 방향', { s: 15, c: LN }));
-
-/* ④ 벨트 — 바로걸기와 엇걸기 */
-NEW.belt = W(560, 200,
-  '<circle cx="70" cy="96" r="42" fill="' + FILL + '" stroke="' + LN + '" stroke-width="2"/>' +
-  '<circle cx="216" cy="96" r="26" fill="' + FILL + '" stroke="' + LN + '" stroke-width="2"/>' +
-  '<path d="M70 54 L216 70 M70 138 L216 122" stroke="' + ACC + '" stroke-width="4" fill="none"/>' +
-  tx(143, 172, '바로걸기', { s: 17, c: ACC }) + tx(143, 192, '두 축이 같은 방향', { s: 15, c: LN }) +
-  '<circle cx="344" cy="96" r="42" fill="' + FILL + '" stroke="' + LN + '" stroke-width="2"/>' +
-  '<circle cx="490" cy="96" r="26" fill="' + FILL + '" stroke="' + LN + '" stroke-width="2"/>' +
-  '<path d="M344 54 L490 122 M344 138 L490 70" stroke="' + RED + '" stroke-width="4" fill="none"/>' +
-  tx(417, 172, '엇걸기', { s: 17, c: RED }) + tx(417, 192, '두 축이 반대 방향', { s: 15, c: LN }));
-
-/* ⑤ 응력의 크기 순서 */
-(function () {
-  var row = [['인장(극한)강도', 470], ['항복점', 392], ['탄성한도', 330], ['허용응력', 268], ['사용응력', 206]];
-  var b = '';
-  row.forEach(function (r, i) {
-    var y = 26 + i * 34;
-    b += '<rect x="24" y="' + y + '" width="' + r[1] + '" height="24" rx="4" fill="' +
-         (i >= 3 ? ACC : FILL) + '" stroke="' + LN + '" stroke-width="1.5"/>' +
-         tx(34, y + 18, r[0], { a: 'start', s: 16, c: i >= 3 ? '#fff' : INK });
-  });
-  NEW.stress = W(560, 210, b +
-    tx(280, 200, '인장강도 &gt; 항복점 &gt; 탄성한도 &#8805; 허용응력 &#8805; 사용응력', { s: 16, c: LN }));
-})();
-
-/* ⑥ 틈새와 죔새 */
-NEW.fit = W(560, 210,
-  tx(96, 60, '구멍', { s: 17, c: LN }) + tx(96, 148, '축', { s: 17, c: LN }) +
-  '<rect x="150" y="36" width="150" height="30" fill="' + FILL + '" stroke="' + LN + '" stroke-width="2"/>' +
-  tx(150, 26, '최소', { s: 14, c: LN }) + tx(300, 26, '최대', { s: 14, c: LN }) +
-  '<rect x="230" y="124" width="150" height="30" fill="#fde68a" stroke="' + LN + '" stroke-width="2"/>' +
-  tx(230, 178, '최소', { s: 14, c: LN }) + tx(380, 178, '최대', { s: 14, c: LN }) +
-  '<path d="M150 36 L150 190 M300 36 L300 190 M230 20 L230 124 M380 20 L380 124" ' +
-  'stroke="' + LN + '" stroke-width="1" stroke-dasharray="4 4"/>' +
-  dim(300, 380, 104, '구멍 &#8722; 축', RED) +
-  tx(410, 62, '값이 +&nbsp;&#8594;&nbsp;틈새', { s: 17, c: ACC, a: 'start' }) +
-  tx(410, 92, '값이 &#8722;&nbsp;&#8594;&nbsp;죔새', { s: 17, c: RED, a: 'start' }));
 
 /* ── 슬라이드가 부르는 그림표 ── */
 var FIGS = {
   gear: sq('figGear'), brg: sq('figBearing'), bolt: sq('figBolt'), spring: sq('figSpring'),
   key: sq('figKey'), spin: sq('figSplitPin'), vplly: sq('figVPulley'), sprk: sq('figSprocket'),
-  cpl: sq('figCoupling'), ctr: sq('figCotter'),
-  pitch: function () { return NEW.pitch; }, pcd: function () { return NEW.pcd; },
-  load: function () { return NEW.load; }, belt: function () { return NEW.belt; },
-  stress: function () { return NEW.stress; }, fit: function () { return NEW.fit; }
+  cpl: sq('figCoupling'), ctr: sq('figCotter')
 };
+['pitch', 'pcd', 'load', 'belt', 'stress', 'fit',
+ 'five', 'profiles', 'rivet', 'shafts', 'gearaxes', 'undercut', 'distance', 'brakes',
+ 'valves', 'sm45c', 'gdtother', 'dimsym'].forEach(function (k) { FIGS[k] = fg(k); });
 
 /* ══════════════════════════════════════════════════════════════
    슬라이드 — 한 장 = 한 화면. 요점은 3~5줄. {{ }} 는 눌러야 보이는 빈칸(한 장에 2~3개).
@@ -179,7 +81,7 @@ var LESSON = [
  anso:['하는 일(기능)','만든 재료','값','만든 나라'], ansa:0,
  anse:'하는 일로 나눈다 — 전동용 · 결합용 · 축용 · 제어용 · 관용.'},
 
-{u:'1. 기계요소의 종류', t:'전동용 · 결합용 · 축용',
+{u:'1. 기계요소의 종류', t:'전동용 · 결합용 · 축용', fig:'five',
  pts:['<b>전동용</b> — 동력이나 운동을 <b>{{전달}}</b>. 회전축 · 마찰차 · 기어 · 벨트 · 로프 · 체인 · 풀리 · 스프로킷.',
       '<b>결합용</b> — 두 개 이상의 부품을 <b>{{결합·고정}}</b>. 볼트 · 너트 · 나사 · 키 · 코터 · 핀 · 리벳.',
       '<b>축용</b> — 회전체의 중심을 고정하거나 축을 <b>연결·지지</b>. 축 · 베어링 · 클러치.'],
@@ -218,7 +120,7 @@ var LESSON = [
  anso:['1.5 mm','3 mm','0.75 mm','4.5 mm'], ansa:1,
  anse:'L = n &#215; p = 2 &#215; 1.5 = 3 mm.'},
 
-{u:'2. 나사', t:'쓰임으로 나눈 나사',
+{u:'2. 나사', t:'쓰임으로 나눈 나사', fig:'profiles',
  pts:['<b>체결용</b> — 기계 요소의 결합 · 조립 · 고정. 삼각(미터) 나사 · 유니파이 나사 · 관용 나사.',
       '<b>운동용</b> — 회전 운동을 <b>{{직선}}</b> 운동으로 바꿔 동력을 전달.',
       '운동용에 드는 것 — 사각 · 사다리꼴 · 톱니 · 둥근 · <b>볼</b> 나사.'],
@@ -290,7 +192,7 @@ var LESSON = [
  anso:['코터','묻힘 키','평행 핀','리벳'], ansa:0,
  anse:'코터다. 키는 회전력을 전달한다.'},
 
-{u:'3. 키·핀·코터·리벳', t:'리벳 — 그리고 기밀을 만드는 코킹·플러링',
+{u:'3. 키·핀·코터·리벳', t:'리벳 — 그리고 기밀을 만드는 코킹·플러링', fig:'rivet',
  pts:['<b>리벳</b> — 구멍에 넣어 머리를 만들어 <b>{{반영구적}}</b> 으로 결합. 부수지 않고는 못 푼다.',
       '리벳 구멍은 리벳 지름보다 <b>1 ~ 1.5 mm</b> 크게. 리벳 축 길이는 축지름의 <b>5배</b> 정도.',
       '리벳 이음의 효율은 판의 효율과 리벳의 효율 가운데 <b>{{작은 값}}</b>.',
@@ -302,7 +204,7 @@ var LESSON = [
  anse:'약한 쪽이 먼저 터지므로 작은 값을 쓴다.'},
 
 /* ═══ 4. 축과 축이음 ═══ */
-{u:'4. 축과 축이음', t:'축의 종류 — 무슨 힘을 받느냐',
+{u:'4. 축과 축이음', t:'축의 종류 — 무슨 힘을 받느냐', fig:'shafts',
  pts:['<b>차축</b> — 주로 <b>{{굽힘}}</b> 하중. 자동차 · 철도 차량의 바퀴를 지지.',
       '<b>전동축</b> — <b>비틀림</b>과 굽힘을 함께 받으며 <b>동력</b>을 전달.',
       '<b>스핀들</b> — 지름에 비해 짧고 <b>{{변형이 적다}}</b>. 공작기계의 주축.',
@@ -441,7 +343,7 @@ var LESSON = [
  anso:['사이클로이드 치형','인벌류트 치형','랙 치형','전위 치형'], ansa:0,
  anse:'사이클로이드는 언더컷이 없지만 중심거리가 정확해야 하고 가공이 어렵다.'},
 
-{u:'6. 기어', t:'두 축의 배치로 나눈 기어',
+{u:'6. 기어', t:'두 축의 배치로 나눈 기어', fig:'gearaxes',
  pts:['두 축이 <b>평행</b> — 스퍼 · 헬리컬 · 더블 헬리컬(헤링본) · 내접 기어 · 랙과 피니언.',
       '두 축이 <b>교차</b> — 베벨 · 스파이럴 베벨 · 크라운 · 마이터 기어.',
       '두 축이 <b>어긋남</b> — <b>{{웜 기어}}</b> · 하이포이드 · 나사(스크루) 기어.',
@@ -451,7 +353,7 @@ var LESSON = [
  anso:['베벨 기어','웜 기어','헬리컬 기어','랙과 피니언'], ansa:0,
  anse:'베벨 기어가 교차축용이다. 웜은 어긋난 축, 헬리컬과 랙은 평행축이다.'},
 
-{u:'6. 기어', t:'언더컷과 한계잇수',
+{u:'6. 기어', t:'언더컷과 한계잇수', fig:'undercut',
  pts:['<b>언더컷</b> — 깎을 때 공구 이끝이 간섭하여 <b>{{이뿌리}}</b> 가 깎여 가늘어지는 것.',
       '이뿌리가 가늘어지면 <b>강도가 떨어지고</b> 전동이 매끄럽지 못하다.',
       '잇수가 <b>적을 때</b>, 잇수비가 <b>클 때</b>, 적은 잇수의 피니언과 랙이 맞물릴 때 생긴다.',
@@ -513,7 +415,7 @@ var LESSON = [
  anso:['95 % 이상','50 % 이상','70 % 이상','30 % 이상'], ansa:0,
  anse:'롤러 체인은 95 % 이상, 사일런트 체인은 98 % 이상이다.'},
 
-{u:'7. 벨트·체인·로프', t:'로프 전동 — 아주 먼 거리',
+{u:'7. 벨트·체인·로프', t:'로프 전동 — 아주 먼 거리', fig:'distance',
  pts:['로프를 홈이 파인 풀리에 걸어 전달. V 벨트와 비슷하지만 <b>{{10 m 이상}}</b> 먼 거리까지 간다.',
       '장점 — 벨트보다 큰 동력 · 미끄럼이 적음 · 전동 경로가 <b>직선이 아니어도</b> 됨.',
       '단점 — 구성이 복잡하고 운전 중 감아 걸거나 벗길 수 <b>{{없다}}</b>.',
@@ -544,7 +446,7 @@ var LESSON = [
  anso:['30 N/mm','10 N/mm','3.3 N/mm','1000 N/mm'], ansa:0,
  anse:'병렬은 상수끼리 더한다 — 10 + 10 + 10 = 30 N/mm.'},
 
-{u:'8. 스프링·브레이크', t:'브레이크 — 어디를 눌러 멈추나',
+{u:'8. 스프링·브레이크', t:'브레이크 — 어디를 눌러 멈추나', fig:'brakes',
  pts:['<b>브레이크</b> — 운동에너지를 <b>마찰</b>에 의한 <b>{{열에너지}}</b> 로 바꾸어 멈춘다.',
       '<b>블록</b> — 드럼 <b>바깥</b>을 블록으로 누름. <b>밴드</b> — 드럼 바깥에 밴드를 감아 조임.',
       '<b>내확(드럼)</b> — 드럼 <b>안쪽</b>에서 슈를 벌림. <b>원판(디스크)</b> — 원판을 양쪽에서 패드로 누름.',
@@ -586,7 +488,7 @@ var LESSON = [
  anso:['고온배관용','고압배관용','압력배관용','배관용'], ansa:0,
  anse:'나머지 셋은 모두 350 &#8451; 를 넘지 않는 곳에 쓴다.'},
 
-{u:'9. 관과 밸브', t:'밸브 — 흐름을 어떻게 다루나',
+{u:'9. 관과 밸브', t:'밸브 — 흐름을 어떻게 다루나', fig:'valves',
  pts:['<b>글로브</b> — 입구와 출구 방향이 같고 밸브가 상하로 움직임. 개폐가 빠르고 <b>{{가장 널리}}</b> 쓰인다.',
       '<b>슬루스</b> — 밸브판이 흐름에 직각으로 미끄러짐. 흐름 저항이 <b>{{가장 작다}}</b>(유량 조절에는 안 씀).',
       '<b>첵(역지)</b> — 한 방향으로만 흐르게 해 <b>역류</b>를 막음. <b>안전</b> — 정해진 압력을 넘으면 자동으로 열림.',
@@ -597,7 +499,7 @@ var LESSON = [
  anse:'가장 널리 쓰는 것은 글로브, 저항이 가장 작은 것은 슬루스다. 이 둘이 자주 맞바뀐다.'},
 
 /* ═══ 10. 재료와 안전율 ═══ */
-{u:'10. 재료와 안전율', t:'재료 기호 읽기 — SM45C',
+{u:'10. 재료와 안전율', t:'재료 기호 읽기 — SM45C', fig:'sm45c',
  pts:['<b>SS</b> 일반구조용 압연강재 · <b>SM &#9675;&#9675; C</b> 기계구조용 탄소강 강재 · <b>GC</b> 회주철 · <b>SC</b> 주강품.',
       '<b>SKH</b> 고속도 공구강 · <b>STC</b> 탄소공구강(드릴 · 쇠톱) · <b>SPS</b> 스프링 강재 · <b>SPP</b> 배관용 탄소강관.',
       '<b>SM45C</b> 를 읽으면 — SM 은 기계구조용 탄소강 강재, 45 는 <b>{{탄소 함유량 0.45 %}}</b>.',
@@ -648,7 +550,7 @@ var LESSON = [
  anso:['0.20 mm','0.05 mm','0.15 mm','0.10 mm'], ansa:0,
  anse:'구멍 최소 &#8722; 축 최대 = 49.95 &#8722; 50.15 = &#8722;0.20 &#8594; 최대 죔새 0.20 mm.'},
 
-{u:'11. 공차와 끼워맞춤', t:'기하공차 네 갈래',
+{u:'11. 공차와 끼워맞춤', t:'기하공차 네 갈래', fig:'gdtother',
  pts:['<b>모양(형상)</b> — 진직도 · 평면도 · 진원도 · 원통도 · 선의 윤곽도 · 면의 윤곽도.',
       '<b>자세</b> — 평행도 · 직각도 · 경사도. &nbsp; <b>위치</b> — 위치도 · 동축도 · 대칭도.',
       '<b>흔들림</b> — 원주 흔들림 · 온 흔들림.',
@@ -658,7 +560,7 @@ var LESSON = [
  anso:['직각도','진원도','위치도','온 흔들림'], ansa:0,
  anse:'자세는 평행도 · 직각도 · 경사도 셋이다. 진원도는 모양, 위치도는 위치, 온 흔들림은 흔들림.'},
 
-{u:'11. 공차와 끼워맞춤', t:'치수 보조기호',
+{u:'11. 공차와 끼워맞춤', t:'치수 보조기호', fig:'dimsym',
  pts:['<b>&#8709;</b> 지름 · <b>S&#8709;</b> 구의 지름 · <b>R</b> 반지름 · <b>SR</b> 구의 반지름.',
       '<b>t</b> 판의 두께 · <b>&#9633;</b> 정사각형 변의 치수 · <b>C</b> <b>{{45&#176; 모떼기}}</b> · <b>( )</b> 참고 치수.',
       '기호는 치수 숫자 <b>앞</b>에 붙인다. 예) &#8709;30 · t3 · C2.'],
