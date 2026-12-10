@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>치수와 조립 여유를 검토하기 · 기계요소설계</title><link rel="stylesheet" href="review-unit.css"><style>
+#sim svg,.drawing svg{display:block;width:100%;height:auto;max-height:200px;background:#fff;color:#213e48}.drawing{margin:0}.drawing figcaption{font-size:.9rem}.controls{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}.controls select{padding:.45em;font:inherit}#sim button[aria-pressed=true]{background:#184f59;color:white}.movement{min-height:2.4em}#worksheet table{font-variant-numeric:tabular-nums}@media print{.drawing svg{height:33mm}.line{height:10mm}#worksheet p{margin:2mm 0}}</style></head>
+<body><main><header><a href="index.html">기계요소설계 과목 홈</a><p>13~17주 · 7~8차시</p><h1>치수와 조립 여유를 검토하기</h1><p>정비팀은 고정 핀에서 슬리브를 오른쪽으로 빼야 합니다. 새 슬리브의 길이가 달라지면 같은 벽 위치에서 분해할 수 있을까요?</p><nav><a href="#slides">설명 슬라이드</a><a href="#sim">분해 경로 확인</a><a href="#worksheet">인쇄 학습지</a><a href="#assignment">파일 과제</a></nav></header>
+<section id="slides"><h2>설명 슬라이드</h2><article><h3>13주 · 기준면 하나에서 치수 읽기</h3><p>도면에서 A를 0으로 놓고 부품의 왼끝, 핀 끝, 벽의 위치를 차례로 읽습니다. 두 점 사이의 길이는 같은 기준면에서 읽은 좌표의 차입니다.</p><p>예시에서 왼끝이 12 mm, 핀 끝이 27 mm라면 두 부품이 겹쳐 지지하는 길이는 15 mm입니다.</p></article>
+<article hidden><h3>14주 · 분해 화살표와 필요한 거리</h3><p>오른쪽으로 움직이면 슬리브 왼끝이 핀 끝에 닿는 순간 맞물림이 풀립니다. 그 지점부터 정비에 필요한 여유만큼 더 움직여야 합니다.</p><p>예시의 지지 길이가 15 mm이고 풀린 뒤 2 mm를 더 띄워야 한다면 필요한 이동 거리는 17 mm입니다.</p></article>
+<article hidden><h3>15주 · 새 부품을 같은 기준에 대입하기</h3><p>왼끝을 고정한 채 슬리브 길이만 늘리면 오른끝이 벽에 가까워집니다. 벽까지 가능한 이동 거리를 구해 분해에 필요한 거리와 대조하세요.</p><p>조립된 상태에서 벽에 닿지 않는 부품도 분해 도중에는 벽에 막힐 수 있습니다.</p></article>
+<article hidden><h3>16주 · 수정안을 세 조건으로 점검하기</h3><p>움직임은 전체 이동 경로의 간섭, 조립은 원래 위치의 최소 지지 길이, 정비는 핀에서 완전히 빠진 뒤의 여유를 점검합니다.</p><p>이동 거리를 줄인 안이 원래 지지 길이도 줄였는지 다시 읽으세요.</p></article>
+<article hidden><h3>17주 · 짝에게 수정 치수 인계하기</h3><p>어떤 치수를 유지하고 어떤 치수를 바꿀지 기준면과 수치를 붙여 적습니다. 요구 조건이 바뀌었을 때에도 같은 식으로 다시 계산합니다.</p><p>남은 공간을 “충분하다”라고만 쓰지 말고, 필요한 값과 가능한 값의 차이를 적으세요.</p></article><nav><button type="button" id="prev">이전 장</button><span id="position" aria-live="polite"></span><button type="button" id="next">다음 장</button></nav></section>
+<section id="sim"><h2>분해 경로 확인</h2><p>먼저 예상한 뒤 이동 위치를 고르세요. 벽과 겹치면 화면에 겹친 길이가 표시됩니다.</p><div class="controls"><label>배치 <select id="variant"><option>기존 부품</option><option>교환품</option><option>수정안 가</option><option>수정안 나</option></select></label><button type="button" data-step="0">조립 위치</button><button type="button" data-step="1">핀에서 빠지는 위치</button><button type="button" data-step="2">정비 여유까지 이동</button></div>
+<svg viewBox="0 0 540 142" role="img" aria-label="선택한 이동 위치의 고정 핀, 이동 슬리브, 오른쪽 벽. 아래 문장으로도 위치를 확인할 수 있습니다."><path d="M30 15v95" stroke="#355961" stroke-dasharray="4 3"/><text x="11" y="132">기준 A</text><rect id="pin" x="30" y="62" height="12" fill="#647780"/><g id="sleeve"><rect y="40" height="19" fill="#197266"/><rect y="77" height="19" fill="#197266"/></g><rect id="wall" y="20" width="12" height="87" fill="#7b4640"/><text id="wallLabel" y="125" text-anchor="end"></text><text x="150" y="25">분해 방향 →</text></svg><p class="movement" role="status" id="movement"></p></section>
+<section id="worksheet"><h2>교환 슬리브 설계 검토 학습지</h2><p class="paper-id">반 ______ 번호 ______ 이름 __________</p><button type="button" id="print">학습지 인쇄</button>
+<figure class="drawing"><svg viewBox="0 0 540 156" role="img" aria-label="조립 위치의 기준 A는 0, 슬리브 왼끝 20, 핀 끝 38, 교환 슬리브 오른끝 70, 벽 90 mm"><path d="M30 20v101M130 44v74M220 70v49M380 42v76M480 26v93" fill="none" stroke="#55717b" stroke-dasharray="4 3"/><path d="M30 108h450" stroke="#53666b"/><rect x="30" y="63" width="190" height="10" fill="#66767e"/><rect x="130" y="42" width="250" height="16" fill="#187365"/><rect x="130" y="78" width="250" height="16" fill="#187365"/><rect x="480" y="25" width="12" height="72" fill="#874c44"/><text x="35" y="53">고정 핀</text><text x="187" y="32">교환 슬리브 →</text><text x="462" y="18">벽</text><g text-anchor="middle"><text x="30" y="137">A 0</text><text x="130" y="137">20</text><text x="220" y="137">38</text><text x="380" y="137">70</text><text x="480" y="137">90</text></g></svg><figcaption>교환품 조립 위치의 옆면 모식도. 좌표 단위는 mm입니다.</figcaption></figure>
+<table><thead><tr><th>배치</th><th>슬리브 왼끝</th><th>슬리브 길이</th><th>핀 끝</th><th>벽</th></tr></thead><tbody><tr><th>기존</th><td>20</td><td>44</td><td>38</td><td>90</td></tr><tr><th>교환품</th><td>20</td><td>50</td><td>38</td><td>90</td></tr><tr><th>수정안 가</th><td>20</td><td>50</td><td>38</td><td>92</td></tr><tr><th>수정안 나</th><td>20</td><td>50</td><td>34</td><td>90</td></tr></tbody></table>
+<p><strong>요구 조건</strong>　조립 위치에서 핀이 슬리브를 18 mm 이상 지지해야 합니다. 정비 위치에서는 슬리브 왼끝과 핀 끝 사이에 3 mm 이상이 필요합니다. 벽은 이동 경로의 고정 장애물입니다.</p><ol><li>13주 · 기준면 A에서 슬리브 왼끝·핀 끝·벽까지의 치수를 읽고, 기존 슬리브의 지지 길이와 오른쪽 빈 공간을 계산하세요.<span class="line"></span></li>
+<li>14~15주 · 교환품을 오른쪽으로 분해할 때 필요한 거리와 가능한 거리를 비교하세요. 마지막 이동 구간의 어느 위치에서 얼마가 부족한가요?<span class="line"></span></li>
+<li>15~16주 · 수정안 가와 나를 비교하세요. 각 안의 이동 거리·최소 지지 길이를 확인하고 움직임·조립·정비 조건을 충족하는 안을 고르세요.<span class="line"></span></li>
+<li>17주 · 짝은 “핀 끝을 줄이면 벽을 그대로 쓸 수 있다”고 했습니다. 유지할 치수와 수정할 치수를 근거로 답하고, 정비 여유가 5 mm로 바뀌면 어떻게 달라지는지 쓰세요.<span class="line"></span></li></ol></section>
+<section id="assignment"><h2>파일 과제 · 최종 설계 검토 메모</h2><a href="#worksheet">도면과 배치표 다시 보기</a><form id="answer" data-tool="assemblyclear" data-task="기계요소설계 7~8차시 · 치수와 조립 여유를 검토하기" data-answer-type="practice-answer-v1"><div class="row"><label>반<input name="cls" required maxlength="40"></label><label>번호<input name="num" required maxlength="40"></label><label>이름<input name="student" required maxlength="40"></label></div>
+<label>13주 · 기준면 A에서 슬리브 왼끝·핀 끝·벽까지의 치수를 읽고, 기존 슬리브의 지지 길이와 오른쪽 빈 공간을 계산하세요.<textarea required maxlength="800" name="q1"></textarea></label>
+<label>14~15주 · 교환품을 오른쪽으로 분해할 때 필요한 거리와 가능한 거리를 비교하세요. 마지막 이동 구간의 어느 위치에서 얼마가 부족한가요?<textarea required maxlength="800" name="q2"></textarea></label>
+<label>15~16주 · 수정안 가와 나를 비교하세요. 각 안의 이동 거리·최소 지지 길이를 확인하고 움직임·조립·정비 조건을 충족하는 안을 고르세요.<textarea required maxlength="800" name="q3"></textarea></label>
+<label>17주 · 짝은 “핀 끝을 줄이면 벽을 그대로 쓸 수 있다”고 했습니다. 유지할 치수와 수정할 치수를 근거로 답하고, 정비 여유가 5 mm로 바뀌면 어떻게 달라지는지 쓰세요.<textarea required maxlength="800" name="q4"></textarea></label>
+<button type="submit">답안 파일 내려받기</button><p role="status" id="status"></p></form></section></main>
+<script src="review-unit.js"></script><script>
+const layouts=[{length:44,pin:38,wall:90},{length:50,pin:38,wall:90},{length:50,pin:38,wall:92},{length:50,pin:34,wall:90}];
+const variant=document.querySelector('#variant');
+const xpos=mm=>30+5*mm;
+let step=0;
+function draw(){
+  const layout=layouts[variant.selectedIndex];
+  const engagement=layout.pin-20;
+  const moved=[0,engagement,engagement+3][step];
+  const end=20+layout.length+moved;
+  document.querySelector('#pin').setAttribute('width',layout.pin*5);
+  for(const rect of document.querySelectorAll('#sleeve rect')){
+    rect.setAttribute('x',xpos(20+moved));
+    rect.setAttribute('width',layout.length*5);
+    rect.setAttribute('fill',end>layout.wall?'#923426':'#197266');
+  }
+  document.querySelector('#wall').setAttribute('x',xpos(layout.wall));
+  const label=document.querySelector('#wallLabel');
+  label.setAttribute('x',xpos(layout.wall)+12);
+  label.textContent='벽 '+layout.wall+' mm';
+  const clearance=layout.wall-end;
+  const space=clearance<0?'벽과 '+(-clearance)+' mm 겹칩니다.':clearance===0?'벽에 닿습니다.':'벽까지 '+clearance+' mm 남습니다.';
+  document.querySelector('#movement').textContent='오른쪽으로 '+moved+' mm 이동. 슬리브 오른끝은 A에서 '+end+' mm, '+space;
+  for(const b of document.querySelectorAll('[data-step]')) b.setAttribute('aria-pressed',String(Number(b.dataset.step)===step));
+}
+variant.onchange=()=>{step=0;draw();};
+for(const b of document.querySelectorAll('[data-step]')) b.onclick=()=>{step=Number(b.dataset.step);draw();};
+draw();
+</script><script src="https://hongyul67-cpu.github.io/links/answer-submit.js" defer></script></body></html>
