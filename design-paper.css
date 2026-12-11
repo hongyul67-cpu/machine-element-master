@@ -1,0 +1,24 @@
+﻿@media print {
+  #worksheet, #worksheet p, #worksheet li, #worksheet .case p, #worksheet .task-row p, #worksheet .task-row b, #worksheet figcaption {font: 11pt/1.4 "Malgun Gothic",sans-serif}
+  #worksheet table,#worksheet td,#worksheet th {font-size:10.5pt}
+  #worksheet .plantgrid {display:block}
+  #worksheet .plantgrid svg {max-height:72mm; height:72mm; width:100%}
+  #worksheet .plantgrid td,#worksheet .plantgrid th{padding:1mm 2mm}
+  #worksheet .study td{height:10mm}
+  #worksheet .sheet2 {break-before:page; margin:0 0 6mm}
+  #worksheet h2 .paper {display:inline}
+  #worksheet .write,#worksheet .line,#worksheet .space{height:9mm;min-height:9mm;border-bottom:1px solid #839599}
+  #worksheet .task-row {margin:0 0 3mm}
+  #worksheet .task-row b {font-weight:700}
+  #worksheet .drawing svg{height:44mm}
+  #worksheet .diagram {width:160mm;max-height:50mm}
+  #worksheet li{margin:2.5mm 0}
+}
+@media print {
+ #worksheet #wsPlant text {font-size:10px!important}
+ #worksheet .drawing svg {height:38mm}
+ #worksheet ol {margin:1mm 0}
+ #worksheet ol .line {min-height:8.4mm;height:8.4mm}
+ #worksheet ol li {margin:1.3mm 0}
+ #worksheet ol li:first-child .line:last-child, #worksheet ol li:nth-child(2) .line:last-child {display:none}
+}
