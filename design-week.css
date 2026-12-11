@@ -1,0 +1,31 @@
+@media screen {
+  .weekly-guide { border-top: 1px solid #b2c8d5; padding-top: 1rem; margin-top: 1rem; }
+  .weekly-guide nav { display: flex; flex-wrap: wrap; gap: .6rem; }
+  .weekly-guide p, .weekly-guide h4 { margin: .8rem 0; }
+  .weekly-table { padding: .75rem; overflow-x: auto; background: white; }
+  .weekly-table table { border-collapse: collapse; width: 100%; min-width: 420px; }
+  .weekly-table td, .weekly-table th { padding: .45rem; border: 1px solid #94adc2; text-align: left; }
+  .weekly-table th { background: #edf4fa; }
+  .weekly-table .hd-cap { font-weight: 700; }
+  .practice-card { background: #eef6f9; border-left: 4px solid #267391; padding: .95rem; margin: 1rem 0; }
+  .practice-card button { min-height: 44px; margin: 3px 0; }
+  .practice-card button.selected:disabled { opacity: 1; box-shadow: 0 0 0 3px #175371; }
+  .practice-card [role="status"]:empty { margin: 0; }
+  .answer-note { margin: 1.2rem 0 .3rem; }
+  .answer-note a, .practice-card { scroll-margin-top: 92px; }
+  .task-row .screen { margin-right: .65rem; }
+}
+
+@media screen {
+  #slides .weekly-guide nav {display:flex; position:static; margin:0; padding:0; width:auto; background:transparent}
+  #slides .weekly-guide nav a {padding:.6rem .7rem; border-radius:8px; background:#e2f1fa; color:#174469; font-weight:700; white-space:normal}
+  #slides .weekly-table table {min-width:0; table-layout:auto; margin:.4rem 0}
+  #slides .weekly-table {padding:.5rem; color:#163644; border-radius:.4rem}
+  #slides .weekly-table td, #slides .weekly-table th {word-break:keep-all; overflow-wrap:anywhere}
+  #slides .weekly-table th:first-child {min-width:3.8em}
+  #slides .weekly-guide .practice-card {color:#163644}
+  #slides .weekly-guide .practice-card button.selected:disabled {opacity:1}
+  #slides .weekly-guide a {text-decoration:underline}
+  .answer-note a {display:inline-block; padding:.5rem .1rem}
+}
+@media print {.weekly-guide,.answer-note {display:none!important}}

@@ -1,39 +1,167 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>하중과 운동에 맞는 결합 요소 고르기 · 기계요소설계</title>
 <style>:root{--accent:#6b4520;--tint:#f6efe7}*{box-sizing:border-box}html{scroll-padding:12px}body{margin:0;background:#f3f1ee;color:#2b241d;font:16px/1.65 system-ui,"맑은 고딕",sans-serif}main{max-width:860px;margin:0 auto;padding:20px 16px 70px}header,section{margin:16px 0;padding:clamp(18px,4vw,34px);background:white;border:1px solid #d6cabd;border-radius:10px}header{border-top:5px solid var(--accent)}h1,h2,h3{line-height:1.35;margin:.35em 0 .65em}header p{margin:0}a{color:var(--accent);font-weight:700}nav,.controls,.identity,.choices{display:flex;gap:10px;flex-wrap:wrap;align-items:center}nav{margin-top:16px}nav a,button,select{padding:8px 13px;border:1px solid #b9a690;border-radius:6px;font:inherit;font-weight:650;background:#fff;color:var(--accent);cursor:pointer;text-decoration:none}button:disabled{opacity:.45;cursor:default}button[aria-pressed=true]{background:var(--accent);color:white}.primary{background:var(--accent);color:white}.slide{padding:18px;background:var(--tint);border-left:4px solid var(--accent);margin:14px 0}.slide p{margin:.45em 0}.slide ul{margin:.4em 0;padding-left:1.3em}.prompt{font-weight:650}.case{padding:12px 17px;background:var(--tint)}.case p{margin:5px 0;line-height:1.5}.write{border-bottom:1px solid #b5a594;min-height:30px}.identity label{flex:1 1 90px}label{display:block;margin:12px 0;font-weight:650}.choices label{margin:4px 0}.choices select{display:block;margin-top:4px}input,textarea{display:block;width:100%;font:inherit;background:white;color:#231c15;padding:7px;border:1px solid #9a8a79;border-radius:4px}textarea{min-height:68px}.paper{display:none}.task-row p{margin:6px 0}.task-row{margin:15px 0}.status{color:var(--accent);font-weight:600}.back{display:inline-block;margin-bottom:12px}.links{font-size:.92em}[hidden]{display:none!important}svg{display:block;width:100%;height:auto;background:white;border:1px solid #e0d6cb}figure{margin:8px 0;max-width:600px}figcaption{font-size:.84em;color:#5a4d40}.advice{margin:8px 0;padding:10px 14px;background:white;border:1px dashed #b9a690;border-radius:6px}table{border-collapse:collapse;width:100%;font-size:.92em}td,th{border:1px solid #b5a594;padding:3px 7px;text-align:left}
-@page{size:A4 portrait;margin:11mm}@media print{body,main{background:white;color:black;padding:0;margin:0;max-width:none}main>*:not(#worksheet),#worksheet button,.screen{display:none!important}#worksheet{border:0;padding:0;margin:0}h2{font-size:16pt;margin:0 0 1mm}.paper{display:block;margin:0 0 1.5mm}.case{background:white;border:1px solid #555;padding:2mm 3.5mm}.case p{font-size:9pt;line-height:1.28;margin:.8mm 0}figure{margin:0 auto}figcaption{font-size:7.5pt;text-align:center}table{font-size:8pt}td,th{padding:.4mm 1.5mm}.task-row{break-inside:avoid;margin:1.8mm 0}.task-row p{font-size:9pt;margin:.4mm 0;line-height:1.22}.task-row b{font-size:10pt}.plantgrid{display:grid;grid-template-columns:52% 1fr;gap:3mm;align-items:center}.plantgrid svg{width:100%;max-height:62mm}svg{border:0;max-height:48mm;width:auto;max-width:100%;margin:0 auto}.write{height:5.5mm;min-height:0}}</style></head><body><main>
+@page{size:A4 portrait;margin:11mm}@media print{body,main{background:white;color:black;padding:0;margin:0;max-width:none}main>*:not(#worksheet),#worksheet button,.screen{display:none!important}#worksheet{border:0;padding:0;margin:0}h2{font-size:16pt;margin:0 0 1mm}.paper{display:block;margin:0 0 1.5mm}.case{background:white;border:1px solid #555;padding:2mm 3.5mm}.case p{font-size:9pt;line-height:1.28;margin:.8mm 0}figure{margin:0 auto}figcaption{font-size:7.5pt;text-align:center}table{font-size:8pt}td,th{padding:.4mm 1.5mm}.task-row{break-inside:avoid;margin:1.8mm 0}.task-row p{font-size:9pt;margin:.4mm 0;line-height:1.22}.task-row b{font-size:10pt}.plantgrid{display:grid;grid-template-columns:52% 1fr;gap:3mm;align-items:center}.plantgrid svg{width:100%;max-height:62mm}svg{border:0;max-height:48mm;width:auto;max-width:100%;margin:0 auto}.write{height:5.5mm;min-height:0}}</style><link rel="stylesheet" href="design-paper.css">
+<link rel="stylesheet" href="design-week.css"></head><body><main>
 <header><a class="back" href="./">기계요소설계 마스터 홈</a><p>기계요소설계 · 집중 수업 1~3차시 · 학기 편성 1~6주</p><h1>하중과 운동에 맞는 결합 요소 고르기</h1><p>결합하는 자리마다 어떤 힘이 어느 방향으로 걸리는지, 정비 때 풀어야 하는지를 먼저 정하고, 그 근거로 나사·키·핀·코터·리벳 가운데 알맞은 결합 요소를 골라 체결 요소 선택도를 만드세요.</p><nav aria-label="수업 자료"><a href="#slides">설명 슬라이드</a><a href="#worksheet">인쇄 학습지</a><a href="#assignment">파일 과제</a></nav><p class="links">함께 쓰는 기존 자료: <a href="./">기계요소설계 마스터 배우기(② 나사 · ③ 키·핀·코터·리벳)와 수업 슬라이드</a></p></header>
 
 <section id="slides"><h2>설명 슬라이드</h2>
-<article class="slide"><small>1주 · 하중의 종류</small><h3>고르기 전에 그 자리에 걸리는 힘부터</h3><p>결합 요소는 생김새보다 <b>받는 힘</b>으로 고릅니다. 같은 막대라도 양 끝을 당기면 인장, 밀면 압축, 면을 따라 어긋나게 밀면 전단, 돌리면 비틀림(회전력)입니다. 단추를 눌러 힘의 방향을 비교해 보세요.</p><div class="controls" role="group" aria-label="하중 종류 고르기"><button type="button" data-load="tension" aria-pressed="true">인장</button><button type="button" data-load="compress" aria-pressed="false">압축</button><button type="button" data-load="shear" aria-pressed="false">전단</button><button type="button" data-load="torsion" aria-pressed="false">비틀림</button></div><figure><svg id="loadSvg" viewBox="0 0 330 150" role="img" aria-label="막대에 걸리는 하중의 방향"></svg><figcaption id="loadCap"></figcaption></figure><p class="prompt">컨베이어 구동축에 끼운 풀리는 축에 어떤 종류의 힘을 넘겨줄까요?</p></article>
-<article class="slide" hidden><small>2주 · 나사</small><h3>볼트·너트는 조였다 풀 수 있는 결합</h3><p>삼각(미터) 나사 같은 <b>체결용 나사</b>는 부품을 결합·고정하고, 사각·사다리꼴·볼 나사 같은 <b>운동용 나사</b>는 회전을 직선 운동으로 바꿉니다. 볼트·너트는 정비 때 풀었다가 다시 조일 수 있다는 점이 가장 큰 장점입니다.</p><p>진동을 계속 받으면 나사가 조금씩 풀립니다. 그래서 풀림을 막는 조치를 함께 적습니다.</p><ul><li>스프링 와셔·이붙이 와셔</li><li>로크 너트(너트 두 개를 겹쳐 서로 밀어내게 함)</li><li>홈붙이 너트에 분할 핀</li><li>멈춤 나사나 접착제</li></ul><p class="prompt">모터 옆 받침대의 볼트가 한 달 만에 헐거워졌다면 무엇을 더해야 할까요?</p></article>
-<article class="slide" hidden><small>3주 · 키</small><h3>축과 보스 사이의 회전력은 키가 맡는다</h3><p><b>키</b>는 축과 보스(풀리·기어처럼 회전체의 구멍 부분)를 고정해 회전력을 전달합니다. 가장 널리 쓰는 것은 축과 보스 양쪽에 홈을 파는 <b>묻힘 키</b>입니다.</p><ul><li>보스가 축을 따라 미끄러져 움직여야 하면 — 미끄럼 키(페더 키)</li><li>키보다 훨씬 큰 힘을 전달해야 하면 — 스플라인</li><li>전달할 수 있는 힘의 크기 — 접선 키 &gt; 묻힘 키 &gt; 평 키 &gt; 안장 키</li></ul><p>키의 호칭은 나비 × 높이 × 길이로 적습니다. 예) 평행 키 10 × 8 × 50</p><p class="prompt">변속 기어가 축을 따라 움직이며 회전력을 받아야 한다면 어떤 키가 맞을까요?</p></article>
-<article class="slide" hidden><small>4주 · 핀과 코터</small><h3>자리를 맞추는 핀, 축 방향 힘을 잇는 코터</h3><p><b>핀</b>은 작은 부품을 고정하거나 <b>위치를 정할 때</b>, 또는 풀림을 막을 때 씁니다. 평행 핀은 지름이 일정해 위치 결정에, 테이퍼 핀은 1/50 기울기라 박을수록 꽉 조이고, 분할 핀은 끝을 벌려 너트의 풀림을 막습니다.</p><p><b>코터</b>는 축 방향으로 인장 또는 압축 하중을 받는 두 로드를 축 방향으로 잇는 쐐기입니다.</p><p>키는 회전력(돌리는 힘), 코터는 축 방향의 힘(당기고 미는 힘)을 전달합니다. 이 둘을 바꿔 쓰면 힘을 받지 못합니다.</p><p class="prompt">받침대를 떼었다가 다시 붙일 때 같은 자리에 오게 하려면 어떤 핀이 맞을까요?</p></article>
-<article class="slide" hidden><small>5주 · 풀 수 있나, 없나</small><h3>영구 결합과 선택 도우미</h3><p><b>리벳</b>은 판재를 겹치거나 맞대고 머리를 만들어 반영구적으로 결합합니다. 용접처럼 한 번 붙이면 부수지 않고는 풀 수 없습니다. 정비 때 떼어야 하는 곳이면 나사·키·핀·코터를 씁니다.</p><div class="choices"><label>전달하거나 맡을 일<select id="needSel"><option value="torque">회전력 전달(축과 보스)</option><option value="axial">축 방향 인장·압축(두 로드)</option><option value="locate">위치 결정</option><option value="plate">판재 잇기</option></select></label><label>정비 때 풀어야 하나<select id="openSel"><option value="yes">풀어야 한다</option><option value="no">풀 일이 없다</option></select></label></div><p class="advice" id="advice" aria-live="polite"></p><p class="prompt">덮개 판 두 장을 리벳으로 이으면 나중에 한 장만 바꿀 수 있을까요?</p></article>
-<article class="slide" hidden><small>6주 · 짝 검토</small><h3>하중 방향만 보고 짝이 다시 고르기</h3><p>체결 요소 선택도에는 결합하는 자리, 하중의 종류와 방향, 분해 여부, 고른 요소, 근거 한 줄이 들어갑니다. 짝은 내 요소 이름을 가린 채 하중과 분해 여부만 보고 다시 골라 대조합니다. 다르게 고른 자리는 원래 작성자가 근거를 다시 확인하고 무엇을 고쳤는지 기록합니다.</p><p class="prompt">짝이 내 선택을 확인하려면 선택도에 무엇만 남아 있으면 될까요?</p></article>
+<article class="slide"><small>1주 · 하중의 종류</small><h3>고르기 전에 그 자리에 걸리는 힘부터</h3><p>결합 요소는 생김새보다 <b>받는 힘</b>으로 고릅니다. 같은 막대라도 양 끝을 당기면 인장, 밀면 압축, 면을 따라 어긋나게 밀면 전단, 돌리면 비틀림(회전력)입니다. 단추를 눌러 힘의 방향을 비교해 보세요.</p><div class="controls" role="group" aria-label="하중 종류 고르기"><button type="button" data-load="tension" aria-pressed="true">인장</button><button type="button" data-load="compress" aria-pressed="false">압축</button><button type="button" data-load="shear" aria-pressed="false">전단</button><button type="button" data-load="torsion" aria-pressed="false">비틀림</button></div><figure><svg id="loadSvg" viewBox="0 0 330 150" role="img" aria-label="막대에 걸리는 하중의 방향"></svg><figcaption id="loadCap"></figcaption></figure><p class="prompt">컨베이어 구동축에 끼운 풀리는 축에 어떤 종류의 힘을 넘겨줄까요?</p>
+<aside class="weekly-guide">
+  <h4>1주 활동 · 결합부 분류도</h4>
+  <p>하중을 확인한 다음 정비 일지를 봅니다. ‘풀고 다시 조인다’와 ‘한 장처럼 쓴다’를 구분해 결합 방식을 좁히세요.</p>
+  <nav aria-label="1주 활동">
+    <a href="handout/w01.html">1주 유인물 · 결합부 분류도</a>
+    <a href="handout/m1-plus.html">쉬운 단계와 심화</a>
+    <a href="#quick-1">1주 연습</a>
+  </nav>
+  <p><a href="index.html?board=1">기계요소설계 강의</a> · 배우기 → 수업 슬라이드 열기 → 1. 기계요소의 종류 → 「전동용 · 결합용 · 축용」</p>
+  <div class="weekly-table"><p class="hd-cap">자료 1 · 컨베이어 CV-20 정비 기록 · 분해할 때 부품을 부수는지 구분합니다.</p><table><thead><tr><th>자리</th><th>연결 부품</th><th>정비 기록</th></tr></thead><tbody><tr><th>A</th><td>풀리와 구동축</td><td>매달 풀리를 축에서 뺀다</td></tr><tr><th>B</th><td>받침대 볼트 4개</td><td>매달 풀고 다시 조인다</td></tr><tr><th>D</th><td>받침대 핀 구멍 2개</td><td>매달 원래 자리에 맞춘다</td></tr><tr><th>C</th><td>실린더 로드와 밀대</td><td>닳은 밀대를 교체한다</td></tr><tr><th>E</th><td>겹친 덮개 철판 두 장</td><td>두 판은 떼지 않고 한 장처럼 쓴다</td></tr></tbody></table></div>
+  <h4>4번 시범 · 점검창을 매주 연다면 영구 결합해도 될까요?</h4>
+  <div class="weekly-table"><table><thead><tr><th>살펴본 말·수</th><th>생각한 순서</th><th>쓴 답</th></tr></thead><tbody><tr><th>매주 열어야 함</th><td>부품을 부수지 않고 분해</td><td>풀 수 있는 결합</td></tr></tbody></table></div>
+  <p><b>짝과 이야기하기</b>　덮개 전체를 떼는 일과 철판 두 장을 분리하는 일은 어떻게 다를까요?</p>
+  <div class="practice-card" id="quick-1" data-answer="0" data-help="매주 풀고 다시 조일 수 있어야 합니다.">
+    <b>1주 확인 연습</b>
+    <p>매주 분리해 씻는 덮개를 연결하려면?</p>
+    <button type="button">볼트와 너트</button> <button type="button">리벳</button>
+    <p role="status"></p>
+  </div>
+  <p>유인물 7번 → <a href="#response-1">파일 과제 2번 분해 여부</a>. 유인물을 모아 두세요.</p>
+</aside></article>
+<article class="slide" hidden><small>2주 · 나사</small><h3>볼트·너트는 조였다 풀 수 있는 결합</h3><p>삼각(미터) 나사 같은 <b>체결용 나사</b>는 부품을 결합·고정하고, 사각·사다리꼴·볼 나사 같은 <b>운동용 나사</b>는 회전을 직선 운동으로 바꿉니다. 볼트·너트는 정비 때 풀었다가 다시 조일 수 있다는 점이 가장 큰 장점입니다.</p><p>진동을 계속 받으면 나사가 조금씩 풀립니다. 그래서 풀림을 막는 조치를 함께 적습니다.</p><ul><li>스프링 와셔·이붙이 와셔</li><li>로크 너트(너트 두 개를 겹쳐 서로 밀어내게 함)</li><li>홈붙이 너트에 분할 핀</li><li>멈춤 나사나 접착제</li></ul><p class="prompt">모터 옆 받침대의 볼트가 한 달 만에 헐거워졌다면 무엇을 더해야 할까요?</p>
+<aside class="weekly-guide">
+  <h4>2주 활동 · 하중 전달 화살표</h4>
+  <p>볼트가 세로라고 힘까지 세로인 것은 아닙니다. 벨트의 당김을 먼저 그리고 받침대와 볼트가 만나는 면에서 어느 쪽으로 밀리는지 찾으세요.</p>
+  <nav aria-label="2주 활동">
+    <a href="handout/w02.html">2주 유인물 · 하중 전달 화살표</a>
+    <a href="handout/m1-plus.html">쉬운 단계와 심화</a>
+    <a href="#quick-2">2주 연습</a>
+  </nav>
+  <p><a href="index.html?board=1">기계요소설계 강의</a> · 배우기 → 수업 슬라이드 열기 → 4. 축과 축이음 → 「축의 종류 — 무슨 힘을 받느냐」</p>
+  <div class="weekly-table"><p class="hd-cap">자료 2 · CV-20 힘의 경로 · ↻ 회전, → 축과 나란한 이동, ↓ 아래쪽</p><table><thead><tr><th>자리</th><th>힘을 주는 쪽</th><th>힘을 받는 쪽과 조건</th></tr></thead><tbody><tr><th>A</th><td>풀리 ↻</td><td>구동축을 함께 돌린다</td></tr><tr><th>B</th><td>벨트가 받침대를 → 당김</td><td>세로 볼트로 프레임에 고정</td></tr><tr><th>C</th><td>로드가 밀고 당김 ↔</td><td>오른쪽 밀대가 왕복</td></tr><tr><th>D·E</th><td>D는 자리 맞춤</td><td>E는 겹친 판이 옆으로 어긋나려 함</td></tr></tbody></table></div>
+  <h4>4번 시범 · 긴 막대의 양끝을 안쪽으로 밀면 어떤 하중일까요?</h4>
+  <div class="weekly-table"><table><thead><tr><th>살펴본 말·수</th><th>생각한 순서</th><th>쓴 답</th></tr></thead><tbody><tr><th>→ 막대 ←</th><td>양끝이 가까워진다</td><td>압축</td></tr></tbody></table></div>
+  <p><b>짝과 이야기하기</b>　벨트가 수평으로 당길 때 볼트의 길이 방향과 힘 방향은 어떤 각을 이루나요?</p>
+  <div class="practice-card" id="quick-2" data-answer="1" data-help="겹친 면을 따라 부재를 자르듯 작용합니다.">
+    <b>2주 확인 연습</b>
+    <p>위아래로 세운 핀을 두 판이 가로로 어긋나게 미는 하중은?</p>
+    <button type="button">인장</button> <button type="button">전단</button>
+    <p role="status"></p>
+  </div>
+  <p>유인물 7번 → <a href="#response-2">파일 과제 1번 결합부의 하중</a>. 유인물을 모아 두세요.</p>
+</aside></article>
+<article class="slide" hidden><small>3주 · 키</small><h3>축과 보스 사이의 회전력은 키가 맡는다</h3><p><b>키</b>는 축과 보스(풀리·기어처럼 회전체의 구멍 부분)를 고정해 회전력을 전달합니다. 가장 널리 쓰는 것은 축과 보스 양쪽에 홈을 파는 <b>묻힘 키</b>입니다.</p><ul><li>보스가 축을 따라 미끄러져 움직여야 하면 — 미끄럼 키(페더 키)</li><li>키보다 훨씬 큰 힘을 전달해야 하면 — 스플라인</li><li>전달할 수 있는 힘의 크기 — 접선 키 &gt; 묻힘 키 &gt; 평 키 &gt; 안장 키</li></ul><p>키의 호칭은 나비 × 높이 × 길이로 적습니다. 예) 평행 키 10 × 8 × 50</p><p class="prompt">변속 기어가 축을 따라 움직이며 회전력을 받아야 한다면 어떤 키가 맞을까요?</p>
+<aside class="weekly-guide">
+  <h4>3주 활동 · 체결 역할 비교표</h4>
+  <p>키가 회전을 맡는 동안 받침대는 움직이지 않아야 합니다. 먼저 위치를 맞추는 부품, 조이는 부품, 너트가 풀리지 않게 하는 부품을 구별하세요.</p>
+  <nav aria-label="3주 활동">
+    <a href="handout/w03.html">3주 유인물 · 체결 역할 비교표</a>
+    <a href="handout/m1-plus.html">쉬운 단계와 심화</a>
+    <a href="#quick-3">3주 연습</a>
+  </nav>
+  <p><a href="index.html?board=1">기계요소설계 강의</a> · 배우기 → 수업 슬라이드 열기 → 2. 나사 → 「풀림을 막는 방법」</p>
+  <div class="weekly-table"><p class="hd-cap">자료 3 · 받침대 재조립 카드 · 풀림 방지와 위치 결정을 구별합니다.</p><table><thead><tr><th>카드</th><th>부품</th><th>쓰임·관찰</th></tr></thead><tbody><tr><th>가</th><td>볼트·너트</td><td>받침대를 조여 고정한다</td></tr><tr><th>나</th><td>평행 핀</td><td>같은 구멍에 끼워 자리를 맞춘다</td></tr><tr><th>다</th><td>분할 핀</td><td>홈붙이 너트의 홈과 볼트 구멍에 끼운다</td></tr><tr><th>B</th><td>M10 볼트·일반 너트 4세트</td><td>모터 진동이 계속됨. 추가 조치 없음</td></tr></tbody></table></div>
+  <h4>4번 시범 · 지그의 기준 구멍을 맞춘 뒤 고정할 때 어떤 순서로 조립할까요?</h4>
+  <div class="weekly-table"><table><thead><tr><th>살펴본 말·수</th><th>생각한 순서</th><th>쓴 답</th></tr></thead><tbody><tr><th>재조립 기준 확보</th><td>먼저 위치를 잡고 조인다</td><td>평행 핀 → 볼트 조임</td></tr></tbody></table></div>
+  <p><b>짝과 이야기하기</b>　같은 핀이라도 받침대 구멍과 너트 홈에 꽂을 때 각각 어떤 움직임을 막나요?</p>
+  <div class="practice-card" id="quick-3" data-answer="0" data-help="지름이 일정한 핀을 기준 구멍에 맞춥니다.">
+    <b>3주 확인 연습</b>
+    <p>받침대의 기준 구멍 두 곳을 맞추는 용도는?</p>
+    <button type="button">평행 핀</button> <button type="button">분할 핀</button>
+    <p role="status"></p>
+  </div>
+  <p>유인물 7번 → <a href="#response-3">파일 과제 4번 풀림 방지</a>. 유인물을 모아 두세요.</p>
+</aside></article>
+<article class="slide" hidden><small>4주 · 핀과 코터</small><h3>자리를 맞추는 핀, 축 방향 힘을 잇는 코터</h3><p><b>핀</b>은 작은 부품을 고정하거나 <b>위치를 정할 때</b>, 또는 풀림을 막을 때 씁니다. 평행 핀은 지름이 일정해 위치 결정에, 테이퍼 핀은 1/50 기울기라 박을수록 꽉 조이고, 분할 핀은 끝을 벌려 너트의 풀림을 막습니다.</p><p><b>코터</b>는 축 방향으로 인장 또는 압축 하중을 받는 두 로드를 축 방향으로 잇는 쐐기입니다.</p><p>키는 회전력(돌리는 힘), 코터는 축 방향의 힘(당기고 미는 힘)을 전달합니다. 이 둘을 바꿔 쓰면 힘을 받지 못합니다.</p><p class="prompt">받침대를 떼었다가 다시 붙일 때 같은 자리에 오게 하려면 어떤 핀이 맞을까요?</p>
+<aside class="weekly-guide">
+  <h4>4주 활동 · 운동 전달 표시도</h4>
+  <p>코터가 받는 축 방향 힘과 키가 전하는 회전력을 구분한 다음, 보스가 축 끝으로 빠지지 않게 하는 역할도 따로 표시하세요.</p>
+  <nav aria-label="4주 활동">
+    <a href="handout/w04.html">4주 유인물 · 운동 전달 표시도</a>
+    <a href="handout/m1-plus.html">쉬운 단계와 심화</a>
+    <a href="#quick-4">4주 연습</a>
+  </nav>
+  <p><a href="index.html?board=1">기계요소설계 강의</a> · 배우기 → 수업 슬라이드 열기 → 3. 키·핀·코터·리벳 → 「키 — 회전력을 전달한다」</p>
+  <div class="weekly-table"><p class="hd-cap">자료 4 · 풀리 보스는 축을 감싸는 중심부입니다. 회전과 축 방향 이동을 따로 보세요.</p><table><thead><tr><th>자리</th><th>요구 운동</th><th>초안 또는 후보</th></tr></thead><tbody><tr><th>A</th><td>풀리 ↻ 구동축, 매달 분리</td><td>신입 초안은 코터</td></tr><tr><th>C</th><td>두 로드를 축 방향으로 밀고 당김</td><td>신입 초안은 코터</td></tr><tr><th>D</th><td>받침대를 같은 위치에 맞춤</td><td>신입 초안은 분할 핀</td></tr><tr><th>후보</th><td>회전 전달 / 위치 결정 / 축 끝 빠짐 방지</td><td>묻힘 키 / 평행 핀 / 멈춤 링</td></tr></tbody></table></div>
+  <h4>4번 시범 · 회전하면서 축을 따라 움직이는 변속 기어에 알맞은 키는?</h4>
+  <div class="weekly-table"><table><thead><tr><th>살펴본 말·수</th><th>생각한 순서</th><th>쓴 답</th></tr></thead><tbody><tr><th>회전 전달 유지</th><td>축 방향 미끄럼 허용</td><td>미끄럼 키</td></tr></tbody></table></div>
+  <p><b>짝과 이야기하기</b>　풀리가 헛도는 현상과 축 끝으로 빠지는 현상을 같은 요소만으로 막을 수 있을까요?</p>
+  <div class="practice-card" id="quick-4" data-answer="1" data-help="보스가 미끄러지면서 회전력을 받아야 합니다.">
+    <b>4주 확인 연습</b>
+    <p>축을 따라 이동하면서 회전하는 변속 기어에 쓸 키는?</p>
+    <button type="button">고정형 묻힘 키</button> <button type="button">미끄럼 키</button>
+    <p role="status"></p>
+  </div>
+  <p>유인물 7번 → <a href="#response-4">파일 과제 3번 초안의 틀린 선택</a>. 유인물을 모아 두세요.</p>
+</aside></article>
+<article class="slide" hidden><small>5주 · 풀 수 있나, 없나</small><h3>영구 결합과 선택 도우미</h3><p><b>리벳</b>은 판재를 겹치거나 맞대고 머리를 만들어 반영구적으로 결합합니다. 용접처럼 한 번 붙이면 부수지 않고는 풀 수 없습니다. 정비 때 떼어야 하는 곳이면 나사·키·핀·코터를 씁니다.</p><div class="choices"><label>전달하거나 맡을 일<select id="needSel"><option value="torque">회전력 전달(축과 보스)</option><option value="axial">축 방향 인장·압축(두 로드)</option><option value="locate">위치 결정</option><option value="plate">판재 잇기</option></select></label><label>정비 때 풀어야 하나<select id="openSel"><option value="yes">풀어야 한다</option><option value="no">풀 일이 없다</option></select></label></div><p class="advice" id="advice" aria-live="polite"></p><p class="prompt">덮개 판 두 장을 리벳으로 이으면 나중에 한 장만 바꿀 수 있을까요?</p>
+<aside class="weekly-guide">
+  <h4>5주 활동 · 결합 후보 비교 메모</h4>
+  <p>설치할 때 공구가 들어가는지, 정비할 때 풀 수 있는지 두 번 판정합니다. 높이는 허용값에서 필요값을 뺀 부호로 읽으세요.</p>
+  <nav aria-label="5주 활동">
+    <a href="handout/w05.html">5주 유인물 · 결합 후보 비교 메모</a>
+    <a href="handout/m1-plus.html">쉬운 단계와 심화</a>
+    <a href="#quick-5">5주 연습</a>
+  </nav>
+  <p><a href="index.html?board=1">기계요소설계 강의</a> · 배우기 → 수업 슬라이드 열기 → 3. 키·핀·코터·리벳 → 「리벳 — 그리고 기밀을 만드는 코킹·플러링」</p>
+  <div class="weekly-table"><p class="hd-cap">자료 5 · 덮개 결합 후보 · 필요한 공간은 공구가 들어갈 작업 높이, 단위 mm</p><table><thead><tr><th>대상</th><th>정비 조건</th><th>공간 또는 필요 높이</th></tr></thead><tbody><tr><th>E 고정판</th><td>두 판을 따로 떼지 않음</td><td>허용 16</td></tr><tr><th>F 점검판</th><td>매주 열고 닫음</td><td>허용 25</td></tr><tr><th>후보 ㉠ 리벳</th><td>머리를 없애야 분리</td><td>필요 14</td></tr><tr><th>후보 ㉡ 볼트·너트</th><td>다시 조일 수 있음</td><td>필요 22</td></tr></tbody></table></div>
+  <h4>4번 시범 · 허용 19 mm에 높이 17 mm인 공구가 들어갈까요?</h4>
+  <div class="weekly-table"><table><thead><tr><th>살펴본 말·수</th><th>생각한 순서</th><th>쓴 답</th></tr></thead><tbody><tr><th>허용값에서 필요값 빼기</th><td>19−17=2 mm</td><td>2 mm 남아서 가능</td></tr></tbody></table></div>
+  <p><b>짝과 이야기하기</b>　공구가 들어간다는 사실만으로 정비 때 쉽게 분해할 수 있다고 말할 수 있나요?</p>
+  <div class="practice-card" id="quick-5" data-answer="0" data-help="필요 높이가 허용값보다 커서 들어가지 않습니다.">
+    <b>5주 확인 연습</b>
+    <p>필요 공구 높이 24 mm에 허용 높이가 20 mm라면?</p>
+    <button type="button">4 mm 부족</button> <button type="button">4 mm 남음</button>
+    <p role="status"></p>
+  </div>
+  <p>유인물 7번 → <a href="#response-5">파일 과제 5번 체결 요소 선택도</a>. 유인물을 모아 두세요.</p>
+</aside></article>
+<article class="slide" hidden><small>6주 · 짝 검토</small><h3>하중 방향만 보고 짝이 다시 고르기</h3><p>체결 요소 선택도에는 결합하는 자리, 하중의 종류와 방향, 분해 여부, 고른 요소, 근거 한 줄이 들어갑니다. 짝은 내 요소 이름을 가린 채 하중과 분해 여부만 보고 다시 골라 대조합니다. 다르게 고른 자리는 원래 작성자가 근거를 다시 확인하고 무엇을 고쳤는지 기록합니다.</p><p class="prompt">짝이 내 선택을 확인하려면 선택도에 무엇만 남아 있으면 될까요?</p>
+<aside class="weekly-guide">
+  <h4>6주 활동 · 체결 요소 선택도</h4>
+  <p>표의 마지막 열을 종이로 가립니다. 각자 고른 요소를 먼저 적은 뒤 초안과 견주고, 달라진 위치에는 수정할 이유를 붙이세요.</p>
+  <nav aria-label="6주 활동">
+    <a href="handout/w06.html">6주 유인물 · 체결 요소 선택도</a>
+    <a href="handout/m1-plus.html">쉬운 단계와 심화</a>
+    <a href="#quick-6">6주 연습</a>
+  </nav>
+  <p><a href="index.html?board=1">기계요소설계 강의</a> · 배우기 → 수업 슬라이드 열기 → 3. 키·핀·코터·리벳 → 「핀 — 고정하고 위치를 정한다」</p>
+  <div class="weekly-table"><p class="hd-cap">자료 6 · CV-20 조립 인계 · 짝이 준 초안의 요소 이름을 가리고 먼저 판단합니다.</p><table><thead><tr><th>위치</th><th>요구 사항</th><th>짝의 초안</th></tr></thead><tbody><tr><th>A</th><td>축과 보스가 함께 회전, 매달 분리</td><td>코터</td></tr><tr><th>B·D</th><td>진동 중 고정, 재조립 위치 맞춤</td><td>B 일반 볼트만, D 분할 핀</td></tr><tr><th>C</th><td>로드 축 방향 인장·압축, 교체</td><td>코터</td></tr><tr><th>E</th><td>겹친 철판을 따로 분리하지 않음</td><td>리벳</td></tr></tbody></table></div>
+  <h4>4번 시범 · 인계 문장 ‘나사를 바꾼다’에 빠진 정보를 채우는 예를 읽으세요.</h4>
+  <div class="weekly-table"><table><thead><tr><th>살펴본 말·수</th><th>생각한 순서</th><th>쓴 답</th></tr></thead><tbody><tr><th>점검구 조임부</th><td>매주 분리해야 함</td><td>점검구의 리벳을 볼트로 변경</td></tr></tbody></table></div>
+  <p><b>짝과 이야기하기</b>　짝이 A와 C에 같은 부품을 고른 이유는 무엇이며 두 힘의 방향은 어떻게 다른가요?</p>
+  <div class="practice-card" id="quick-6" data-answer="1" data-help="두 로드를 축 방향으로 잇는 쐐기입니다.">
+    <b>6주 확인 연습</b>
+    <p>코터로 두 로드를 연결할 때 확인할 힘은?</p>
+    <button type="button">축에 직각인 힘</button> <button type="button">축 방향 인장과 압축</button>
+    <p role="status"></p>
+  </div>
+  <p>유인물 7번 → <a href="#response-6">파일 과제 6번 짝 검토 후 최종 수정</a>. 기록을 모아 답안 파일을 제출하세요.</p>
+</aside></article>
 <div class="controls"><button type="button" id="prev">이전 장</button><output id="position" aria-live="polite"></output><button type="button" id="next">다음 장</button></div></section>
 
-<section id="worksheet"><h2>체결 요소 선택 학습지</h2><p class="paper">기계요소설계 1~3차시 · 1~6주　반 ______　번호 ______　이름 ____________</p>
+<section id="worksheet"><h2>체결 요소 선택 학습지 <span class="paper">1/2</span></h2><p class="paper">기계요소설계 1~3차시 · 1~6주　반 ______　번호 ______　이름 ____________</p>
 <div class="case"><p><b>포장 라인 컨베이어 구동부 CV-20</b>　모터의 회전을 벨트로 받아 구동 풀리가 구동축을 돌린다. 구동축을 받치는 받침대는 볼트 4개로 프레임 윗면에 세로로 고정되어 있고, 벨트가 받침대를 모터 쪽으로 수평으로 당긴다. 모터 진동이 받침대에 계속 전해진다. 공압 실린더는 로드 끝의 밀대로 상자를 밀었다가 당겨 돌아온다.</p>
 <p>정비 기록 — 벨트는 매달 교체하며 그때 풀리를 축에서 빼고 받침대를 풀었다가 같은 자리에 다시 붙인다. 밀대는 닳으면 교체한다. 안전 덮개는 철판 두 장을 겹쳐 한 장으로 만들어 쓰며 떼어 낼 일이 없다.</p>
 <div class="plantgrid"><figure><svg id="wsPlant" viewBox="0 0 330 205" role="img" aria-label="컨베이어 구동부 CV-20 개략도. A 풀리와 구동축, B 받침대와 프레임 볼트, C 실린더 로드와 밀대, D 받침대 위치 맞춤, E 덮개 철판 겹친 곳이 표시되어 있다"></svg><figcaption>CV-20 개략도 — 결합하는 자리 A~E</figcaption></figure>
 <table><thead><tr><th>자리</th><th>신입 작업자 초안의 하중</th><th>초안에서 고른 요소</th></tr></thead><tbody><tr><td>A 풀리 보스 ↔ 구동축</td><td>축 방향 인장</td><td>코터</td></tr><tr><td>B 받침대 ↔ 프레임</td><td>전단·진동</td><td>육각 볼트·너트 M10 4개(와셔 없음)</td></tr><tr><td>C 실린더 로드 ↔ 밀대</td><td>축 방향 인장·압축</td><td>코터</td></tr><tr><td>D 받침대 위치 맞춤</td><td>—</td><td>분할 핀 2개</td></tr><tr><td>E 덮개 철판 두 장</td><td>—</td><td>리벳 겹치기 이음</td></tr></tbody></table></div></div>
-<div class="task-row"><b>1. 결합부의 하중</b><p>A~E 각 자리에 걸리는 힘의 종류(회전력·축 방향 인장/압축·전단)와 방향, 또는 위치 결정인지를 적으세요.</p><div class="write"></div><div class="write"></div></div>
-<div class="task-row"><b>2. 분해 여부</b><p>정비 기록을 보고 풀어야 하는 자리와 영구 결합해도 되는 자리를 나누고 근거를 적으세요.</p><div class="write"></div><div class="write"></div></div>
-<div class="task-row"><b>3. 초안의 틀린 선택</b><p>초안에서 하중이나 쓰임에 맞지 않는 요소 두 곳을 찾아 바른 요소와 근거를 적으세요.</p><div class="write"></div><div class="write"></div></div>
-<div class="task-row"><b>4. 풀림 방지</b><p>진동을 받는 자리에서 초안에 빠진 조치를 찾아 더할 방법을 적으세요.</p><div class="write"></div><div class="write"></div></div>
-<div class="task-row"><b>5. 체결 요소 선택도</b><p>A~E 각 자리의 최종 요소와 근거를 한 줄씩 적으세요.</p><div class="write"></div><div class="write"></div></div>
-<div class="task-row"><b>6. 짝 검토 후 최종 수정</b><p>짝이 하중과 분해 여부만 보고 고른 요소와 내 선택도를 대조하고, 다른 작업자가 그대로 고칠 수 있게 수정 지시를 쓰세요.</p><div class="write"></div><div class="write"></div></div>
-<button id="print" type="button">빈 학습지 A4 인쇄</button></section>
+<div class="paper study"><h3>결합부에 화살표를 그리고 분해 조건을 표시하세요.</h3><table><thead><tr><th>자리</th><th>힘의 방향 또는 역할</th><th>정비할 때 풀어야 하나요?</th><th>수정할 부분</th></tr></thead><tbody><tr><th>A</th><td></td><td></td><td></td></tr><tr><th>B</th><td></td><td></td><td></td></tr><tr><th>C</th><td></td><td></td><td></td></tr><tr><th>D</th><td></td><td></td><td></td></tr><tr><th>E</th><td></td><td></td><td></td></tr></tbody></table></div><h3 class="paper sheet2">체결 요소 선택도 · 2/2　반 ______　번호 ______　이름 __________</h3>
+<div class="task-row"><b>1. 결합부의 하중</b><p>A~E 각 자리에 걸리는 힘의 종류(회전력·축 방향 인장/압축·전단)와 방향, 또는 위치 결정인지를 적으세요.</p><div class="write"></div><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>2. 분해 여부</b><p>정비 기록을 보고 풀어야 하는 자리와 영구 결합해도 되는 자리를 나누고 근거를 적으세요.</p><div class="write"></div><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>3. 초안의 틀린 선택</b><p>초안에서 하중이나 쓰임에 맞지 않는 요소 두 곳을 찾아 바른 요소와 근거를 적으세요.</p><div class="write"></div><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>4. 풀림 방지</b><p>진동을 받는 자리에서 초안에 빠진 조치를 찾아 더할 방법을 적으세요.</p><div class="write"></div><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>5. 체결 요소 선택도</b><p>A~E 각 자리의 최종 요소와 근거를 한 줄씩 적으세요.</p><div class="write"></div><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>6. 짝 검토 후 최종 수정</b><p>짝이 하중과 분해 여부만 보고 고른 요소와 내 선택도를 대조하고, 다른 작업자가 그대로 고칠 수 있게 수정 지시를 쓰세요.</p><div class="write"></div><div class="write"></div><div class="write"></div></div>
+<button id="print" type="button">빈 학습지 A4 2쪽 인쇄</button></section>
 
 <section id="assignment"><h2>개인 파일 과제 · 체결 요소 선택도</h2><p><a href="#worksheet">CV-20 개략도와 초안 다시 보기</a></p>
-<form id="answer"><div class="identity"><label>반<input name="cls" maxlength="40" required></label><label>번호<input name="num" maxlength="20" required></label><label>이름<input name="student" maxlength="40" required></label></div>
-<label>결합부의 하중<textarea name="loads" placeholder="A~E 각 자리에 걸리는 힘의 종류(회전력·축 방향 인장/압축·전단)와 방향, 또는 위치 결정인지를 적으세요." maxlength="600" required></textarea></label>
-<label>분해 여부<textarea name="open" placeholder="정비 기록을 보고 풀어야 하는 자리와 영구 결합해도 되는 자리를 나누고 근거를 적으세요." maxlength="600" required></textarea></label>
-<label>초안의 틀린 선택<textarea name="wrong" placeholder="초안에서 하중이나 쓰임에 맞지 않는 요소 두 곳을 찾아 바른 요소와 근거를 적으세요." maxlength="600" required></textarea></label>
-<label>풀림 방지<textarea name="lock" placeholder="진동을 받는 자리에서 초안에 빠진 조치를 찾아 더할 방법을 적으세요." maxlength="600" required></textarea></label>
-<label>체결 요소 선택도<textarea name="chart" placeholder="A~E 각 자리의 최종 요소와 근거를 한 줄씩 적으세요." maxlength="700" required></textarea></label>
-<label>짝 검토 후 최종 수정<textarea name="partner" placeholder="짝이 하중과 분해 여부만 보고 고른 요소와 내 선택도를 대조하고, 다른 작업자가 그대로 고칠 수 있게 수정 지시를 쓰세요." maxlength="700" required></textarea></label>
+<form id="answer" data-tool="jointselect"><div class="identity"><label>반<input name="cls" maxlength="40" required></label><label>번호<input name="num" maxlength="20" required></label><label>이름<input name="student" maxlength="40" required></label></div>
+<p class="screen answer-note"><a id="response-2" href="handout/w02.html">2주 유인물 7번</a> → 과제 1번</p><label>결합부의 하중<textarea name="loads" placeholder="A~E 각 자리에 걸리는 힘의 종류(회전력·축 방향 인장/압축·전단)와 방향, 또는 위치 결정인지를 적으세요." maxlength="600" required></textarea></label>
+<p class="screen answer-note"><a id="response-1" href="handout/w01.html">1주 유인물 7번</a> → 과제 2번</p><label>분해 여부<textarea name="open" placeholder="정비 기록을 보고 풀어야 하는 자리와 영구 결합해도 되는 자리를 나누고 근거를 적으세요." maxlength="600" required></textarea></label>
+<p class="screen answer-note"><a id="response-4" href="handout/w04.html">4주 유인물 7번</a> → 과제 3번</p><label>초안의 틀린 선택<textarea name="wrong" placeholder="초안에서 하중이나 쓰임에 맞지 않는 요소 두 곳을 찾아 바른 요소와 근거를 적으세요." maxlength="600" required></textarea></label>
+<p class="screen answer-note"><a id="response-3" href="handout/w03.html">3주 유인물 7번</a> → 과제 4번</p><label>풀림 방지<textarea name="lock" placeholder="진동을 받는 자리에서 초안에 빠진 조치를 찾아 더할 방법을 적으세요." maxlength="600" required></textarea></label>
+<p class="screen answer-note"><a id="response-5" href="handout/w05.html">5주 유인물 7번</a> → 과제 5번</p><label>체결 요소 선택도<textarea name="chart" placeholder="A~E 각 자리의 최종 요소와 근거를 한 줄씩 적으세요." maxlength="700" required></textarea></label>
+<p class="screen answer-note"><a id="response-6" href="handout/w06.html">6주 유인물 7번</a> → 과제 6번</p><label>짝 검토 후 최종 수정<textarea name="partner" placeholder="짝이 하중과 분해 여부만 보고 고른 요소와 내 선택도를 대조하고, 다른 작업자가 그대로 고칠 수 있게 수정 지시를 쓰세요." maxlength="700" required></textarea></label>
 <button class="primary" type="submit">답안 파일 내려받기</button><p role="status" id="status" class="status"></p><p>내려받은 답안 파일 한 개를 선생님이 안내한 곳에 제출하세요.</p></form>
 <p><a href="./">배우기 ③ 키·핀·코터·리벳 다시 읽기</a></p></section></main>
 <script>
@@ -102,7 +230,7 @@ const slides=Array.from(document.querySelectorAll('#slides article'));
 const prev=document.querySelector('#prev'),next=document.querySelector('#next');
 let current=0;
 function showSlide(index){current=index;slides.forEach((s,i)=>s.hidden=i!==index);document.querySelector('#position').textContent=(index+1)+' / '+slides.length;prev.disabled=index===0;next.disabled=index===slides.length-1;}
-prev.onclick=()=>showSlide(current-1);next.onclick=()=>showSlide(current+1);showSlide(0);
+prev.onclick=()=>showSlide(current-1);next.onclick=()=>showSlide(current+1);showSlide(Math.max(0,Math.min(5,Number(new URLSearchParams(location.search).get('w'))-1))||0);
 document.querySelector('#print').onclick=()=>window.print();
 const form=document.querySelector('#answer');
 form.addEventListener('input',e=>e.target.setCustomValidity(''));
@@ -124,4 +252,6 @@ form.onsubmit=e=>{
   document.querySelector('#status').textContent='답안 파일을 내려받았습니다. 제출할 곳에 전달하세요.';
 };
 </script><script src="https://hongyul67-cpu.github.io/links/answer-submit.js" defer></script>
+<script src="https://hongyul67-cpu.github.io/links/lesson-nav.js" defer></script>
+<script src="design-week.js" defer></script>
 </body></html>

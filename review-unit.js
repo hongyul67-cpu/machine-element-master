@@ -12,7 +12,7 @@ function showSlide(index) {
 }
 prev.onclick = () => showSlide(slide - 1);
 next.onclick = () => showSlide(slide + 1);
-showSlide(0);
+showSlide(Math.max(0,Math.min(4,Number(new URLSearchParams(location.search).get('w'))-13))||0);
 document.querySelector('#print').onclick = () => window.print();
 const form = document.querySelector('#answer');
 const read = name => form.elements.namedItem(name).value.trim();
