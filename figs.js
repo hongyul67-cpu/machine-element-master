@@ -1241,6 +1241,28 @@ var FIGS = (function () {
       s += callout(328, 140, 350, 200, 'R 반지름', { c: C.red, tc: C.red, b: 1, a: 'm' });
       s += t(410, 110, 't3', { a: 'm', b: 1, size: 18, c: C.green }) + note(410, 176, '판의 두께 3 mm', { c: C.green });
       return F.svg(480, 236, s);
+    } },
+
+  /* 2026-12-14 — 슬라이드 「치수를 적을 때의 규칙」 그림. 13·17주 수업(기준면 하나에서 치수 읽기)이 이 장에서 출발한다.
+     빈칸 답(중복 · 다음에)은 그림 글자에 넣지 않는다. 25 · 50 · 80 은 예로 든 값이다. */
+  dimbase: { cap: '단 붙은 축 — 길이 치수 셋을 모두 왼쪽 기준면 A에서 잰다(25 · 50 · 80 mm는 예)',
+    draw: function () {
+      var cy = 162, k = 3.75, x0 = 70;
+      function X(mm) { return x0 + mm * k; }
+      var s = t(20, 30, '기준면 A에서 잰 길이 치수', { size: 15, b: 1, c: C.blue });
+      s += path('M' + X(0) + ',' + (cy - 40) + ' H' + X(25) + ' V' + (cy - 30) + ' H' + X(50) + ' V' + (cy - 20) +
+        ' H' + X(80) + ' V' + (cy + 20) + ' H' + X(50) + ' V' + (cy + 30) + ' H' + X(25) + ' V' + (cy + 40) + ' H' + X(0) + ' Z',
+        { fill: C.grayL, w: 2.2 });
+      s += cline(X(0) - 18, cy, X(80) + 18, cy);
+      s += line(X(0), cy - 112, X(0), cy + 52, { c: C.red, w: 2.6 });
+      s += callout(X(0), cy + 46, X(0) - 26, cy + 66, '기준면 A', { c: C.red, tc: C.red, b: 1, a: 'm' });
+      s += line(X(25), cy - 30, X(25), cy - 52, { c: C.blue, w: 1 }) + line(X(50), cy - 20, X(50), cy - 74, { c: C.blue, w: 1 }) +
+        line(X(80), cy - 20, X(80), cy - 96, { c: C.blue, w: 1 });
+      s += dim(X(0), cy - 46, X(25), cy - 46, '25', { c: C.blue, size: 15 });
+      s += dim(X(0), cy - 68, X(50), cy - 68, '50', { c: C.blue, size: 15 });
+      s += dim(X(0), cy - 90, X(80), cy - 90, '80', { c: C.blue, size: 15 });
+      s += note(X(80) + 70, cy - 60, '치수선 · 치수보조선', { c: C.blue }) + note(X(80) + 70, cy - 40, '가는 실선', { c: C.blue });
+      return F.svg(480, 236, s);
     } }
 
   };

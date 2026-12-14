@@ -61,7 +61,7 @@ var FIGS = {
 };
 ['pitch', 'pcd', 'load', 'belt', 'stress', 'fit',
  'five', 'profiles', 'rivet', 'shafts', 'gearaxes', 'undercut', 'distance', 'brakes',
- 'valves', 'sm45c', 'gdtother', 'dimsym'].forEach(function (k) { FIGS[k] = fg(k); });
+ 'valves', 'sm45c', 'gdtother', 'dimsym', 'dimbase'].forEach(function (k) { FIGS[k] = fg(k); });
 
 /* ══════════════════════════════════════════════════════════════
    슬라이드 — 한 장 = 한 화면. 요점은 3~5줄. {{ }} 는 눌러야 보이는 빈칸(한 장에 2~3개).
@@ -569,7 +569,7 @@ var LESSON = [
  anso:['C','R','t','&#9633;'], ansa:0,
  anse:'C 는 모떼기, R 은 반지름, t 는 두께, &#9633; 는 정사각형이다.'},
 
-{u:'11. 공차와 끼워맞춤', t:'치수를 적을 때의 규칙',
+{u:'11. 공차와 끼워맞춤', t:'치수를 적을 때의 규칙', fig:'dimbase', cap:'길이 치수를 모두 기준면 A에서 잰다',
  pts:['치수는 <b>{{중복해서 적지 않는다}}</b>.',
       '치수선과 치수보조선은 <b>가는 실선</b>으로 그린다.',
       '물체의 <b>윤곽이 분명한 곳</b>에 적고, 제품의 <b>마무리 치수</b>를 적는다.',
