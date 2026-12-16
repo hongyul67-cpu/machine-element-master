@@ -961,7 +961,7 @@ var FIGS = (function () {
       s += box(30, 206, 80, 8, { fill: C.grayM, r: 2, w: 1.2 }) + coil(70, 60, 206, 44, 6);
       s += dim(118, 60, 118, 206, '', { c: C.blue }) + t(124, 134, 'H', { b: 1, c: C.blue, size: 17 });
       s += dim(48, 44, 92, 44, 'D', { c: C.orange, size: 15 });
-      s += t(70, 234, '종횡비 H ÷ D', { a: 'm', b: 1, size: 14 }) + note(70, 252, '0.8 ~ 4 가 알맞다', { size: 13 });
+      s += t(70, 234, '종횡비 H ÷ D', { a: 'm', b: 1, size: 14 }) + note(70, 252, 'D는 평균지름', { size: 13 });
       /* 병렬 */
       s += box(160, 206, 132, 8, { fill: C.grayM, r: 2, w: 1.2 }) + box(160, 70, 132, 10, { fill: C.blueL, c: C.blue, r: 2 });
       [184, 226, 268].forEach(function (x) { s += coil(x, 80, 206, 24, 5); });
