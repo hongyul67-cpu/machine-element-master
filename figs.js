@@ -241,7 +241,7 @@ var FIGS = (function () {
       /* 1.5 → 피치 */
       s += F.route([[300, 54], [300, 80], [x1 + 3 * p + p / 2, 80], [x1 + 3 * p + p / 2, 100]], { c: C.green, w: 1.6, head: 9 });
       s += dim(x1 + 4 * p + p / 2, B + 8, x1 + 5 * p + p / 2, B + 8, '피치 1.5', { off: 16, side: -1, c: C.green, size: 14 });
-      s += note(240, 234, '피치 자리가 없으면 보통 나사, 적혀 있으면 가는 나사');
+      s += note(240, 234, 'M10 보통 피치 1.5 mm · 가는 피치 예 1.25 mm');
       return F.svg(480, 250, s);
     } },
 
@@ -319,7 +319,7 @@ var FIGS = (function () {
   pins: { cap: '핀의 종류 — 평행 · 테이퍼 · 분할 · 스프링 핀',
     draw: function () {
       var s = '', y0 = 42, gap = 54, x1 = 128, x2 = 290;
-      var nm = ['평행 핀', '테이퍼 핀', '분할 핀', '스프링 핀'], nt = ['지름이 일정 · 위치 결정', '기울기 1/50', '두 갈래를 벌려 풀림 방지', '갈라진 관 · 탄성으로 고정'];
+      var nm = ['평행 핀', '테이퍼 핀', '분할 핀', '스프링 핀'], nt = ['지름이 일정 · 위치 결정', '테이퍼 1/50', '두 갈래를 벌려 풀림 방지', '갈라진 관 · 탄성으로 고정'];
       for (var i = 0; i < 4; i++) {
         var y = y0 + i * gap;
         s += t(18, y, nm[i], { b: 1 }) + note(x2 + 14, y, nt[i], { a: 's' });
@@ -554,7 +554,7 @@ var FIGS = (function () {
     draw: function () {
       var s = '', cols = [[96, '6', C.blue], [150, '2', C.purple], [214, '04', C.orange], [300, 'ZZ', C.green]];
       cols.forEach(function (c) { s += t(c[0], 40, c[1], { a: 'm', b: 1, size: 34, c: c[2] }); });
-      var rows = ['형식 번호 — 단열 깊은 홈 볼 베어링', '치수(폭·지름) 계열', '안지름 번호 → 4 × 5 = 20 mm', '양쪽 실드(먼지 막이) · UU 는 양쪽 실'];
+      var rows = ['형식 번호 — 단열 깊은 홈 볼 베어링', '치수(폭·지름) 계열', '안지름 번호 → 4 × 5 = 20 mm', '양쪽 실드(먼지 막이) · NSK 예'];
       s += hdiv(66, 20, 460);
       for (var i = 0; i < 4; i++) {
         var y = 94 + i * 34, c = cols[i];
@@ -562,7 +562,7 @@ var FIGS = (function () {
       }
       s += box(20, 232, 440, 44, { fill: C.grayL, r: 8, w: 1 });
       s += t(40, 254, '00 · 01 · 02 · 03 → 10 · 12 · 15 · 17 mm (외운다)', { size: 14, b: 1 });
-      s += t(448, 254, '04 부터 × 5', { size: 14, b: 1, c: C.orange, a: 'e' });
+      s += t(448, 254, '통상 04~96 × 5', { size: 14, b: 1, c: C.orange, a: 'e' });
       return F.svg(480, 288, s);
     } },
 
@@ -721,7 +721,7 @@ var FIGS = (function () {
       s += callout(330, base - 36, 290, 100, '깎여 나간 곳', { c: C.red, tc: C.red, b: 1, a: 'e', size: 14 });
       s += t(120, 36, '보통 이', { a: 'm', b: 1 }) + t(360, 36, '언더컷', { a: 'm', b: 1, c: C.red });
       s += note(360, 206, '잇수가 적을 때 생긴다');
-      s += note(120, 206, '압력각 20° 이론 한계잇수 17', { ans: 1 });
+      s += note(120, 206, '20° 이론 한계 약 17.1', { ans: 1 });
       return F.svg(480, 222, s);
     } },
 
@@ -997,26 +997,36 @@ var FIGS = (function () {
     } },
 
   /* ═══════════ 9. 관과 밸브 ═══════════ */
-  pipepress: { cap: '탄소강 강관은 사용 압력으로 나눈다 — 350 ℃ 를 넘으면 고온배관용',
+  resonance:{cap:'회전수와 진동 · 수업용 예시',draw:function(){
+    var s=ttl(240,27,'회전수와 진동 · 수업용 예시');
+    ["800 rpm  ←  1,000 rpm  →  1,200 rpm", "위험속도 부근에서 진동이 커짐", "속도 차 200 ÷ 기준 1,000 = 20%", "실제 이격률은 설비별 기준 확인"].forEach(function(label,i){s+=box(9,44+i*43,462,36,{fill:C.grayL,r:5,w:1})+t(240,62+i*43,label,{a:'m',size:16,b:1,c:i%2?C.blue:C.dk});});
+    return F.svg(480,225,s);
+  }},
+  toothshape:{cap:'두 치형 비교',draw:function(){
+    var s=ttl(240,27,'두 치형 비교');
+    ["인벌류트  ↔  사이클로이드", "기초원에서 실 풀기  ↔  원 굴리기", "일반 동력 전달  ↔  시계 등 정밀 기구", "중심거리 오차에 덜 민감  ↔  더 민감"].forEach(function(label,i){s+=box(9,44+i*43,462,36,{fill:C.grayL,r:5,w:1})+t(240,62+i*43,label,{a:'m',size:16,b:1,c:i%2?C.blue:C.dk});});
+    return F.svg(480,225,s);
+  }},
+  heat:{cap:'강의 열처리 흐름',draw:function(){
+    var s=ttl(240,27,'강의 열처리 흐름');
+    ["가열 후 노에서 천천히 냉각 → 풀림", "가열 후 공기 중 냉각 → 불림", "경화 목적의 급랭 → 담금질", "담금질 후 재가열 → 뜨임"].forEach(function(label,i){s+=box(9,44+i*43,462,36,{fill:C.grayL,r:5,w:1})+t(240,62+i*43,label,{a:'m',size:16,b:1,c:i%2?C.blue:C.dk});});
+    return F.svg(480,225,s);
+  }},
+  pmetal:{cap:'금속관의 예',draw:function(){
+    var s=ttl(240,27,'금속관의 예');
+    ["주철관 → 구상흑연 주철 수도관", "강관 → 용접관과 이음매 없는 관", "동관 → 열교환기", "황동관 → 황동으로 만든 관"].forEach(function(label,i){s+=box(9,44+i*43,462,36,{fill:C.grayL,r:5,w:1})+t(240,62+i*43,label,{a:'m',size:16,b:1,c:i%2?C.blue:C.dk});});
+    return F.svg(480,225,s);
+  }},
+  pipepress: { cap: '탄소 강관의 표준 구분 · 허용압력은 재질과 설계 조건에 따라 다름',
     draw: function () {
-      var s = '', x0 = 170, sc = 14.2, y0 = 40, h = 24, g = 38;
-      function X(p) { return x0 + p * sc; }
-      var rows = [['배관용', 0, 1.5, C.blue], ['압력배관용', 1.5, 10, C.green], ['고압배관용', 10, 20, C.orange], ['고온배관용', 0, 20, C.red]];
-      rows.forEach(function (r, i) {
-        var y = y0 + i * g;
-        s += t(x0 - 10, y + h / 2, r[0], { a: 'e', b: 1, size: 15, c: r[3] });
-        s += box(X(r[1]), y, X(r[2]) - X(r[1]), h, { fill: i === 3 ? C.redL : (i === 0 ? C.blueL : i === 1 ? C.greenL : C.orangeL), c: r[3], r: 4, w: 1.6 });
+      var s = ttl(240, 27, '탄소 강관 · 용도와 표준');
+      ['일반 배관용','압력 배관용','고압 배관용','고온 배관용(옛 표기)'].forEach(function(label,i){
+        var y=59+39*i;
+        s+=box(16,y-16,448,32,{fill:C.grayL,r:5,w:1})+t(34,y,label,{size:15,b:1});
+        s+=t(440,y,['KS D 3507','KS D 3562','KS D 3564','구 KS D 3570 · 폐지'][i],{a:'e',c:i===3?C.red:C.blue,b:1,size:16});
       });
-      s += t(X(10), y0 + 3 * g + h / 2, '350 ℃ 를 넘는 고온', { a: 'm', size: 13.5, b: 1, c: C.red });
-      var yA = y0 + 4 * g - 4;
-      s += arrow(x0, yA, X(20) + 16, yA, { c: C.ink, w: 1.4, head: 9 });
-      [0, 1.5, 10, 20].forEach(function (p) {
-        s += line(X(p), yA - 5, X(p), yA + 5, { w: 1.4 }) + t(X(p), yA + 18, String(p), { a: 'm', size: 14, b: 1 });
-        s += line(X(p), y0 - 6, X(p), yA, { c: C.grayM, w: 1, dash: '3 4' });
-      });
-      s += t(x0 - 10, yA + 18, 'MPa', { a: 'e', size: 13.5, c: C.sub, b: 1 });
-      s += note(170, yA + 44, '위 세 가지는 350 ℃ 를 넘지 않을 때', { a: 's' });
-      return F.svg(480, yA + 58, s);
+      s+=note(240,213,'허용압력은 재질·두께·온도·적용 규격으로 확인');
+      return F.svg(480,235,s);
     } },
 
   pipeod: { cap: '강관의 치수는 바깥지름이 기준 — 두께가 두꺼워지면 안지름이 작아진다',
@@ -1034,7 +1044,7 @@ var FIGS = (function () {
       return F.svg(480, 228, s);
     } },
 
-  valves: { cap: '밸브 — 글로브(가장 널리) · 슬루스(저항 가장 작음) · 첵(역류 막음) · 안전(압력 넘으면 열림)',
+  valves: { cap: '밸브 — 글로브(유량 조절) · 슬루스(완전 개폐) · 첵(역류 막음) · 안전(압력 넘으면 열림)',
     draw: function () {
       var s = divider(240, 14, 316) + hdiv(164, 14, 466);
       function pipe(x1, x2, y) { return box(x1, y - 16, x2 - x1, 32, { fill: C.grayL, r: 0, w: 1.6 }); }
@@ -1043,12 +1053,12 @@ var FIGS = (function () {
       s += box(104, 48, 32, 36, { fill: C.orange, c: C.orange, r: 2, w: 1 }) + line(120, 20, 120, 48, { w: 4 }) + line(104, 20, 136, 20, { w: 4 });
       s += arrow(120, 34, 120, 26, { c: C.red, w: 2, head: 8, both: true });
       s += F.route([[26, 96], [74, 96], [74, 76], [166, 76], [166, 96], [214, 96]], { c: C.green, w: 2.2, flow: true, head: 9 });
-      s += t(120, 134, '글로브 밸브', { a: 'm', b: 1 }) + note(120, 154, '디스크가 위아래로 · 가장 널리', { ans: 1 });
+      s += t(120, 134, '글로브 밸브', { a: 'm', b: 1 }) + note(120, 154, '디스크로 유량 조절', { ans: 1 });
       /* 슬루스 */
       s += pipe(260, 460, 88) + box(350, 30, 20, 50, { fill: C.orange, c: C.orange, r: 2, w: 1 }) + line(360, 14, 360, 30, { w: 4 });
       s += arrow(380, 44, 380, 70, { c: C.red, w: 2, head: 8, both: true });
       s += arrow(266, 88, 454, 88, { c: C.green, w: 2.4, flow: true, head: 10 });
-      s += t(360, 134, '슬루스 밸브', { a: 'm', b: 1 }) + note(360, 154, '흐름 저항이 가장 작다', { ans: 1 });
+      s += t(360, 134, '슬루스 밸브', { a: 'm', b: 1 }) + note(360, 154, '완전히 열면 저항이 작다', { ans: 1 });
       /* 첵 */
       s += pipe(20, 220, 236) + line(110, 220, 110, 206, { w: 3 }) + path('M110,210 L136,246', { c: C.orange, w: 6 });
       s += arrow(26, 236, 94, 236, { c: C.green, w: 2.4, flow: true, head: 10 }) + arrow(150, 236, 214, 236, { c: C.green, w: 2.4, flow: true, head: 10 });
@@ -1059,7 +1069,7 @@ var FIGS = (function () {
       s += box(338, 202, 44, 10, { fill: C.orange, c: C.orange, r: 2, w: 1 }) + coil(360, 174, 202, 22, 3) + line(344, 174, 376, 174, { w: 3 });
       s += arrow(300, 251, 350, 251, { c: C.red, w: 2.4, head: 9 }) + t(292, 251, 'P', { a: 'e', b: 1, c: C.red, size: 15 });
       s += arrow(394, 204, 440, 188, { c: C.green, w: 2.2, flow: true, head: 9 });
-      s += t(360, 282, '안전 밸브', { a: 'm', b: 1 }) + note(360, 302, '최고 압력을 넘으면 자동으로 열림');
+      s += t(360, 282, '안전 밸브', { a: 'm', b: 1 }) + note(360, 302, '설정 압력에서 자동으로 열림');
       return F.svg(480, 318, s);
     } },
 
@@ -1085,11 +1095,11 @@ var FIGS = (function () {
     } },
 
   /* ═══════════ 10. 재료와 안전율 ═══════════ */
-  sm45c: { cap: 'SM45C — SM 은 기계구조용 탄소강 강재, 45 는 탄소 함유량 0.45 %',
+  sm45c: { cap: 'SM45C — SM 은 기계구조용 탄소강 강재, 45 는 탄소 함유량 약 0.45 %',
     draw: function () {
       var s = t(150, 60, 'SM', { a: 'm', b: 1, size: 40, c: C.blue }) + t(240, 60, '45', { a: 'm', b: 1, size: 40, c: C.orange }) + t(310, 60, 'C', { a: 'm', b: 1, size: 40, c: C.sub });
       s += F.route([[150, 88], [150, 116], [120, 116]], { c: C.blue, w: 1.8, head: 9 }) + t(112, 116, '기계구조용\n탄소강 강재', { a: 'e', b: 1, size: 15, c: C.blue });
-      s += F.route([[240, 88], [240, 130]], { c: C.orange, w: 1.8, head: 9 }) + t(240, 150, '탄소 함유량 0.45 %', { a: 'm', b: 1, size: 16, c: C.orange, ans: 1 });
+      s += F.route([[240, 88], [240, 130]], { c: C.orange, w: 1.8, head: 9 }) + t(240, 150, '탄소 함유량 약 0.45 %', { a: 'm', b: 1, size: 16, c: C.orange, ans: 1 });
       s += t(336, 102, '✕ 지름', { size: 15, b: 1, c: C.red, ans: 1 }) + t(336, 126, '✕ 강도', { size: 15, b: 1, c: C.red, ans: 1 });
       s += note(240, 188, '숫자는 탄소 함유량을 100 배로 적은 것', { ans: 1 });
       return F.svg(480, 206, s);
